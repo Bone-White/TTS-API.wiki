@@ -22,6 +22,6 @@ Called by TTS whenever an object has finished loading.
 
 ```Lua
 function onObjectSpawn(obj)
-    log(object)
+    log(obj)
 end
 ```
