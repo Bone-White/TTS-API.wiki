@@ -45,13 +45,13 @@ Called when a player puts on or takes off their blindfold.
 * `Player` **player**: The Player that has altered their blindfold
 * `bool` **blindfolded**: `true` if the player is putting on their blindfold. `false` if the player is taking off their blindfold
 
-**Example** Print a message indicating which player put on or took off their blindfold:
+**Example** log a message indicating which player put on or took off their blindfold:
 ```Lua
 function onBlindfold(player, blindfolded)
   if blindfolded then
-    print(player.color .. " put their blindfold on.")
+    log(player.color .. " put their blindfold on.")
   else
-    print(player.color .. " took their blindfold off.")
+    log(player.color .. " took their blindfold off.")
   end
 end
 ```
@@ -68,11 +68,11 @@ Called when a user sends an in-game chat message.
 
 > return `false` to prevent the message appearing in the Game chat window.
 
-**Example** Prevent the blue player from sending messages to other player's. Instead print the message to the host. Permit chat from all other players:
+**Example** Prevent the blue player from sending messages to other player's. Instead log the message to the host. Permit chat from all other players:
 ```Lua
 function onChat(message, sender)
   if sender.color == "Blue" then
-    print("Blue said: " .. message)
+    log("Blue said: " .. message)
     return false
   end
 
@@ -104,7 +104,7 @@ Called every physics tick (90 times a second). This is a frame independent onUpd
 **Danger**
 > Due to the frequency at which this function is called, any implementation must be very simple/fast, in order to avoid slowing down your game.
 
-**Example** Print a message every 180 physics ticks.
+**Example** log a message every 180 physics ticks.
 ```Lua
 local tick_count = 0
 function onFixedUpdate()
@@ -205,7 +205,7 @@ Called when an Object stops colliding with a collision registered Object.
 ```
 -- Example Usage
 function onObjectCollisionExit(registered_object, info)
-  print(tostring(info.collision_object) .. " stopped colliding with " .. tostring(registered_object))
+  log(tostring(info.collision_object) .. " stopped colliding with " .. tostring(registered_object))
 end
 ```
 
@@ -241,7 +241,7 @@ Called every frame that an Object is colliding with a collision registered Objec
 ```Lua
 -- Example Usage
 function onObjectCollisionStay(registered_object, info)
-  print(tostring(info.collision_object) .. " still colliding with " .. tostring(registered_object))
+  log(tostring(info.collision_object) .. " still colliding with " .. tostring(registered_object))
 end
 ```
 
@@ -270,10 +270,10 @@ This event fires immediately before the Object’s onDestroy().
 
 * `Object` **object**: The object that is about to be destroyed.
 
-**Example** Print the name of the Object which is about to be destroyed:
+**Example** log the name of the Object which is about to be destroyed:
 ```Lua
 function onObjectDestroy(object)
-  print(object.getName())
+  log(object.getName())
 end
 ```
 
@@ -393,7 +393,7 @@ onObjectLeaveContainer(container, object)
 
 Example
 
-Each time an object leaves a container, print the GUID of the object and the GUID of the container it left.
+Each time an object leaves a container, log the GUID of the object and the GUID of the container it left.
 
 function onObjectLeaveContainer(container, object)
   return("Object " .. object.guid .. " left container " .. container.guid)
@@ -412,7 +412,7 @@ onObjectLeaveZone(zone, object)
 
 Example
 
-Each time an object leaves a zone, print the GUID of the object and the GUID of the zone it left.
+Each time an object leaves a zone, log the GUID of the object and the GUID of the zone it left.
 
 function onObjectLeaveZone(zone, object)
   return("Object " .. object.guid .. " left zone " .. zone.guid)
@@ -449,7 +449,7 @@ onObjectNumberTyped(object, player_color, number)
 
 Example
 
-Print the player color, the number they entered and the type of object being hovered over:
+log the player color, the number they entered and the type of object being hovered over:
 
 function onObjectNumberTyped(object, player_color, number)
   return(player_color .. " typed " .. number .. " whilst hovering over a " .. object.type)
@@ -478,7 +478,7 @@ onObjectPageChange(object)
 
 Example
 
-Print the name of the object and what page it changed to:
+log the name of the object and what page it changed to:
 
 function onObjectPageChange(object)
   return(object.getName() .. " changed page to " .. object.Book.getPage())
@@ -497,7 +497,7 @@ onObjectPeek(object, player)
 
 Example
 
-Print the color of the player that peeked at an object.
+log the color of the player that peeked at an object.
 
 function onObjectPeek(object, player_color)
   return(player_color .. " peeked at an Object.")
@@ -554,7 +554,7 @@ onObjectRotate(object, spin, flip, player_color, old_spin, old_flip)
 
 Example
 
-When an object is rotated, print which player was responsible and what rotation was performed.
+When an object is rotated, log which player was responsible and what rotation was performed.
 
 function onObjectRotate(object, spin, flip, player_color, old_spin, old_flip)
  if spin ~= old_spin then
@@ -615,7 +615,7 @@ onObjectStateChange(object, old_state_guid)
 
 Example
 
-Print the current and previous Object state GUIDs.
+log the current and previous Object state GUIDs.
 
 function onObjectStateChange(object, old_state_guid)
   return("New state GUID: " .. object.guid)
@@ -794,7 +794,7 @@ onPlayerPing(player, position)
 
 Example
 
-When a player pings a location, print a message with the player's color and the coordinates pinged.
+When a player pings a location, log a message with the player's color and the coordinates pinged.
 
 function onPlayerPing(player, position, object)
  if object then
@@ -817,7 +817,7 @@ onPlayerTurn(player, previous_player)
 
 Example
 
-When a new turn starts, print whose turn ended and whose turn it now is:
+When a new turn starts, log whose turn ended and whose turn it now is:
 
 function onPlayerTurn(player, previous_player)
  if previous_player == nil then
@@ -922,7 +922,7 @@ Due to the frequency at which this function is called, any implementation must b
 
 Example
 
-Print a message every 180 frames.
+log a message every 180 frames.
 
 local frame_count = 0
 function onFixedUpdate()
@@ -980,7 +980,7 @@ tryObjectEnterContainer(container, object)
 Example
 
 function tryObjectEnterContainer(container, object)
-  return(object.getName()) -- Print entering object's name
+  return(object.getName()) -- log entering object's name
   return true -- Allows object to enter.
 end
 
@@ -1128,7 +1128,7 @@ This event fires immediately after onObjectDestroy().
 
 Example
 
-Print a message when the script-owner Object is destroyed.
+log a message when the script-owner Object is destroyed.
 
 function onDestroy()
   return("This object was destroyed!")
@@ -1161,7 +1161,7 @@ onFlick(player_color, impulse)
 
 Example
 
-Print the player color and magnitude of the flick:
+log the player color and magnitude of the flick:
 
 function onFlick(player_color, impulse)
   return(player_color .. " flicked with impulse " .. impulse:magnitude())
@@ -1220,7 +1220,7 @@ onNumberTyped(player_color, number)
 
 Example
 
-Print the player color and the number they typed:
+log the player color and the number they typed:
 
 function onNumberTyped(player_color, number)
   return(player_color .. " typed " .. number)
@@ -1245,7 +1245,7 @@ Called when the script-owner Custom PDF's page is changed.
 
 Example
 
-Print the script-owner Object's name and what page it changed to:
+log the script-owner Object's name and what page it changed to:
 
 function onPageChange()
   return(self.getName() .. " changed page to " .. self.Book.getPage())
@@ -1263,7 +1263,7 @@ onPeek(player_color)
 
 Example
 
-Print the color of the player that peeked at the script-owner Object.
+log the color of the player that peeked at the script-owner Object.
 
 function onPeek(player_color)
   return(player_color .. " peeked.")
@@ -1317,7 +1317,7 @@ onRotate(spin, flip, player_color, old_spin, old_flip)
 
 Example
 
-When the script-owner Object is rotated, print which player was responsible and what rotation was performed.
+When the script-owner Object is rotated, log which player was responsible and what rotation was performed.
 
 function onRotate(spin, flip, player_color, old_spin, old_flip)
  if spin ~= old_spin then
@@ -1361,7 +1361,7 @@ onStateChange(old_state_guid)
 
 Example
 
-Print the current and previous Object state GUIDs.
+log the current and previous Object state GUIDs.
 
 function onStateChange(old_state_guid)
   return("New state GUID: " .. self.guid)
@@ -1382,7 +1382,7 @@ tryObjectEnter(object)
 
 Example
 
-Print the name of the object entering the script-owner container.
+log the name of the object entering the script-owner container.
 
 function tryObjectEnter(object)
   return(object.getName())
