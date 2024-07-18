@@ -173,7 +173,7 @@ Called when an Object starts colliding with a collision registered Object.
 ```Lua
 -- Example Usage
 function onObjectCollisionEnter(registered_object, collision_info)
-  log(tostring(collision_info.collision_object) .. " collided with " .. tostring(registered_object))
+  log(logString(collision_info.collision_object) .. " collided with " .. logString(registered_object))
 end
 ```
 
@@ -205,7 +205,7 @@ Called when an Object stops colliding with a collision registered Object.
 ```Lua
 -- Example Usage
 function onObjectCollisionExit(registered_object, info)
-  log(tostring(info.collision_object) .. " stopped colliding with " .. tostring(registered_object))
+  log(logString(info.collision_object) .. " stopped colliding with " .. logString(registered_object))
 end
 ```
 
@@ -241,7 +241,7 @@ Called every frame that an Object is colliding with a collision registered Objec
 ```Lua
 -- Example Usage
 function onObjectCollisionStay(registered_object, info)
-  log(tostring(info.collision_object) .. " still colliding with " .. tostring(registered_object))
+  log(logString(info.collision_object) .. " still colliding with " .. logString(registered_object))
 end
 ```
 
@@ -290,7 +290,7 @@ Called when an object is dropped by a player.
 
 ```Lua
 function onObjectDrop(player_color, object)
-  log(player_color.. " dropped " .. object.getName())
+  log(player_color.. " dropped " .. logString(object))
 end
 ```
 
@@ -375,7 +375,7 @@ function onObjectHover(player_color, object)
   if object == nil then
     log(player_color .. " hovered over Nothing")
   else
-    log(player_color .. " hovered over "..tostring(object))
+    log(player_color .. " hovered over "..logString(object))
   end
 end
 ```
@@ -387,17 +387,16 @@ end
 Called when an object leaves a container.
 
 onObjectLeaveContainer(container, object)
+* `Object` object_container: Container the object left.
+* `Object` object_left: Object that left the container.
 
- container: Container the object left.
- object: Object that left the container.
+**Example** Each time an object leaves a container, log the object and the container it left:
 
-Example
-
-Each time an object leaves a container, log the GUID of the object and the GUID of the container it left.
-
-function onObjectLeaveContainer(container, object)
-  return("Object " .. object.guid .. " left container " .. container.guid)
+```Lua
+function onObjectLeaveContainer(object_container, object_left)
+  return("Object " .. logString(object_left) .. " left container " .. logString(object_container))
 end
+```
 
 
 ***
@@ -405,33 +404,34 @@ end
 
 Called when an object leaves a zone.
 
-onObjectLeaveZone(zone, object)
+**onObjectLeaveZone(zone, object)**
 
- zone: Zone that was left.
- object: The object that left.
+* `Object` **zone**: Zone that was left.
+* `Object` **object**: The object that left.
 
-Example
+**Example** Each time an object leaves a zone, log the object and the zone it left.
 
-Each time an object leaves a zone, log the GUID of the object and the GUID of the zone it left.
-
+```Lua
 function onObjectLeaveZone(zone, object)
-  return("Object " .. object.guid .. " left zone " .. zone.guid)
+  return("Object " .. logString(object) .. " left zone " .. logString(zone))
 end
-
+```
 
 ***
 ### onObjectLoopingEffect(...)
 
 Called whenever the looping effect of an AssetBundle is activated.
 
-onObjectLoopingEffect(object, index)
+**onObjectLoopingEffect(object, index)**
 
- object: AssetBundle which had its loop activated.
- index: Index number for the loop activated.
+* `Object` **object**: AssetBundle which had its loop activated.
+* `number` **index**: Index number for the loop activated. The first index is 0.
 
+```Lua
 function onObjectLoopingEffect(object, index)
   return("Loop " .. index .. " activated.")
 end
+```
 
 
 ***
@@ -439,32 +439,36 @@ end
 
 Called when a player types a number whilst hovering over an object.
 
-If you wish to prevent the default behavior (e.g. drawing a card) then you may return true to indicate you've handled the event yourself.
+If you wish to prevent the default behavior (e.g. drawing a card) then you may return `true` to indicate you've handled the event yourself.
 
-onObjectNumberTyped(object, player_color, number)
+**onObjectNumberTyped(object, player_color, number)**
 
- object: The object the player was hovering over whilst typing a number.
- player_color: Player Color of the player that typed the number.
- number: The number typed.
+* `Object` **object*: The object the player was hovering over whilst typing a number.
+* `string` **player_color**: Player Color of the player that typed the number.
+* `number` **number_typed**: The number typed.
 
-Example
+**Tip**
 
-log the player color, the number they entered and the type of object being hovered over:
+> This Event only triggers for objects that have default behaviour when hovering and typing a number (typically containers). You can make this event called by other objects by setting their `.max_typed_number` to a value greater than 0.
 
-function onObjectNumberTyped(object, player_color, number)
-  return(player_color .. " typed " .. number .. " whilst hovering over a " .. object.type)
+**Example** log the player color, the number they entered and the type of object being hovered over:
+
+```Lua
+function onObjectNumberTyped(object, player_color, number_typed)
+  log(player_color .. " typed " .. number_typed .. " whilst hovering over a " .. object.type)
 end
+```
 
-Example
+**Example** Prevent players drawing more than 2 cards at a time, and send them a message if they attempt to do so:
 
-Prevent players drawing more than 2 cards at a time:
-
-function onObjectNumberTyped(object, player_color, number)
- if object.type == 'Deck' and number > 2 then
-  return("Sorry. You can only draw a maximum of 2 cards.")
-  return true
- end
+```Lua
+function onObjectNumberTyped(object, player_color, number_typed)
+  if object.type == 'Deck' and number_typed > 2 then
+    printToColor("You can only draw a maximum of 2 cards.", player_color)
+    return true
+  end
 end
+```
 
 
 ***
