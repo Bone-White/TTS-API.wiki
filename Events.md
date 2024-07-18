@@ -110,7 +110,7 @@ local tick_count = 0
 function onFixedUpdate()
   tick_count = tick_count + 1
   if tick_count >= 180 then
-    log(180 physics ticks passed.")
+    log("180 physics ticks passed.")
     tick_count = 0
   end
 end
@@ -266,17 +266,16 @@ The Object reference (object) is valid in this callback, but won't be valid next
 
 This event fires immediately before the Object’s onDestroy().
 
-onObjectDestroy(object)
+**onObjectDestroy(object)((
 
- object: The object that is about to be destroyed.
+* `Objct` **object**: The object that is about to be destroyed.
 
-Example
-
-Print the name of the Object which is about to be destroyed.
-
+**Example** Print the name of the Object which is about to be destroyed:
+```Lua
 function onObjectDestroy(object)
- print(object.getName())
+  print(object.getName())
 end
+```
 
 
 ***
@@ -284,14 +283,16 @@ end
 
 Called when an object is dropped by a player.
 
-onObjectDrop(player_color, object)
+**onObjectDrop(player_color, object)**
 
- player_color: Player Color of the Player who dropped the Object.
- object: The Object in game which was dropped.
+* `string` **player_color**: Player Color of the Player who dropped the Object.
+* `Object` **object**: The Object in game which was dropped.
 
-function onObjectDrop(colorName, object)
- print(colorName .. " dropped " .. object.getName())
+```Lua
+function onObjectDrop(player_color, object)
+  log(player_color.. " dropped " .. object.getName())
 end
+```
 
 
 ***
@@ -299,18 +300,18 @@ end
 
 Called when an object enters a container.
 
-onObjectEnterContainer(container, object)
+**onObjectEnterContainer(container, object)**
 
- container: Container that was entered.
- object: Object that entered the container.
+* `Object` **container**: Container Object that was entered.
+* `Object` **object**: Object that entered the container.
 
-Example
+**Example** When an object enters a container, log a message showing which objects interacted:
 
-Each time an object enters a container, print the GUID of the object and the GUID of the container it entered.
-
+```Lua
 function onObjectEnterContainer(container, object)
- print("Object " .. object.guid .. " entered container " .. container.guid)
+  log("Object " .. tostring(object).. " entered container " .. tostring(container))
 end
+```
 
 
 ***
@@ -318,22 +319,22 @@ end
 
 Called when an object enters a zone.
 
-Important
+_Important_
 
-Objects with tags will only enter zones with compatible tags.
+> Objects with tags will only call this event if the zone they are entering shares at least one tag.
 
-onObjectEnterZone(zone, object)
+**onObjectEnterZone(zone, object)**
 
- zone: Zone that was entered.
- object: Object that entered the zone.
+* `Object` **zone**: Zone Object that was entered.
+* `Object` **object**: Object that entered the zone.
 
-Example
+**Example** When an object enters a zone, log a message showing which objects interacted:
 
-Each time an object enters a zone, print the GUID of the object and the GUID of the scripting zone it entered.
-
+```Lua
 function onObjectEnterZone(zone, object)
- print("Object " .. object.guid .. " entered zone " .. zone.guid)
+  log("Object " .. tostring(object) .. " entered Zone " .. tostring(zone))
 end
+```
 
 
 ***
@@ -341,18 +342,16 @@ end
 
 Called whenever a player flicks flicks an object.
 
-onObjectFlick(object, player_color, impulse)
+**onObjectFlick(object, player_color, impulse)**
 
- object: The object that was flicked.
- player_color: Player Color of the player who flicked an object.
- impulse: The impulse applied to the object.
+* `Object` **object**: The object that was flicked.
+* `string` **player_color**: Player Color of the player who flicked an object.
+* `Vector` **impulse_vector**: The impulse applied to the object.
 
-Example
+**Example** Log the Player Color, type of the flicked object, and magnitude of the flick:
 
-Print the player color, type of the flicked object, and magnitude of the flick:
-
-function onObjectFlick(object, player_color, impulse)
- print(player_color .. " flicked a " .. object.type .. " with impulse " .. impulse:magnitude())
+function onObjectFlick(object, player_color, impulse_vector)
+  log(player_color .. " flicked a " .. object.type .. " with impulse " .. impulse_vector:magnitude())
 end
 
 
@@ -361,19 +360,25 @@ end
 
 Called when the object being hovered over by a player's pointer (cursor) changes.
 
-onObjectHover(player_color, object)
+**Tip**
+> Objects which have no collider, or Objects whose `.interactable == false` are not ignored for this Event.
 
- player_color: Player Color of the player who moved their pointer over an object.
- object: Object the player's pointer is hovering over, or nil when a player moves their pointer such that it is no longer hovering over an object.
+**onObjectHover(player_color, object)**
 
-Example
+* `string` **player_color**: Player Color of the player who moved their pointer over an object.
+* `Object` **object**: Object the player's pointer is hovering over, or `nil` when a player moves their pointer such that it is no longer hovering over an object.
 
-Each time a player hovers over an object, print the player color and the GUID of the object being hovered over. If a player moves their cursor such that they're no longer hovering over an object, print "Nothing" instead of the object GUID.
+**Example** Each time a player hovers over an object, log the player color and the Object of the object being hovered over. If a player moves their cursor such that they're no longer hovering over an object, log "Nothing" instead of the Object.
 
+```Lua
 function onObjectHover(player_color, object)
- local target = object and object.guid or "Nothing"
- print(player_color .. " hovered over " .. target)
+  if object == nil then
+    log(player_color .. " hovered over Nothing")
+  else
+    log(player_color .. " hovered over "..tostring(object))
+  end
 end
+```
 
 
 ***
@@ -391,7 +396,7 @@ Example
 Each time an object leaves a container, print the GUID of the object and the GUID of the container it left.
 
 function onObjectLeaveContainer(container, object)
- print("Object " .. object.guid .. " left container " .. container.guid)
+  return("Object " .. object.guid .. " left container " .. container.guid)
 end
 
 
@@ -410,7 +415,7 @@ Example
 Each time an object leaves a zone, print the GUID of the object and the GUID of the zone it left.
 
 function onObjectLeaveZone(zone, object)
- print("Object " .. object.guid .. " left zone " .. zone.guid)
+  return("Object " .. object.guid .. " left zone " .. zone.guid)
 end
 
 
@@ -425,7 +430,7 @@ onObjectLoopingEffect(object, index)
  index: Index number for the loop activated.
 
 function onObjectLoopingEffect(object, index)
- print("Loop " .. index .. " activated.")
+  return("Loop " .. index .. " activated.")
 end
 
 
@@ -447,7 +452,7 @@ Example
 Print the player color, the number they entered and the type of object being hovered over:
 
 function onObjectNumberTyped(object, player_color, number)
- print(player_color .. " typed " .. number .. " whilst hovering over a " .. object.type)
+  return(player_color .. " typed " .. number .. " whilst hovering over a " .. object.type)
 end
 
 Example
@@ -456,8 +461,8 @@ Prevent players drawing more than 2 cards at a time:
 
 function onObjectNumberTyped(object, player_color, number)
  if object.type == 'Deck' and number > 2 then
- print("Sorry. You can only draw a maximum of 2 cards.")
- return true
+  return("Sorry. You can only draw a maximum of 2 cards.")
+  return true
  end
 end
 
@@ -476,7 +481,7 @@ Example
 Print the name of the object and what page it changed to:
 
 function onObjectPageChange(object)
- print(object.getName() .. " changed page to " .. object.Book.getPage())
+  return(object.getName() .. " changed page to " .. object.Book.getPage())
 end
 
 
@@ -495,7 +500,7 @@ Example
 Print the color of the player that peeked at an object.
 
 function onObjectPeek(object, player_color)
- print(player_color .. " peeked at an Object.")
+  return(player_color .. " peeked at an Object.")
 end
 
 
@@ -510,7 +515,7 @@ onObjectPickUp(player_color, object)
  object: Object which was picked up.
 
 function onObjectPickUp(colorName, object)
- print(colorName .. " picked up " .. object.getName())
+  return(colorName .. " picked up " .. object.getName())
 end
 
 
@@ -525,7 +530,7 @@ onObjectRandomize(object, player_color)
  player_color: Player Color of the player who triggered the function.
 
 function onObjectRandomize(object, color)
- print(object.getName() .. " was randomized by " .. color)
+  return(object.getName() .. " was randomized by " .. color)
 end
 
 
@@ -553,11 +558,11 @@ When an object is rotated, print which player was responsible and what rotation 
 
 function onObjectRotate(object, spin, flip, player_color, old_spin, old_flip)
  if spin ~= old_spin then
- print(player_color .. " spun " .. tostring(object) .. " from " .. old_spin .. " degrees to " .. spin .. " degrees")
+  return(player_color .. " spun " .. tostring(object) .. " from " .. old_spin .. " degrees to " .. spin .. " degrees")
  end
 
  if flip ~= old_flip then
- print(player_color .. " flipped " .. tostring(object) .. " from " .. old_flip .. " degrees to " .. flip .. " degrees")
+  return(player_color .. " flipped " .. tostring(object) .. " from " .. old_flip .. " degrees to " .. flip .. " degrees")
  end
 end
 
@@ -594,7 +599,7 @@ onObjectSpawn(object)
  object: Object which was spawned.
 
 function onObjectSpawn(object)
- print(object)
+  return(object)
 end
 
 
@@ -613,8 +618,8 @@ Example
 Print the current and previous Object state GUIDs.
 
 function onObjectStateChange(object, old_state_guid)
- print("New state GUID: " .. object.guid)
- print("Previous state GUID: " .. old_state_guid)
+  return("New state GUID: " .. object.guid)
+  return("Previous state GUID: " .. old_state_guid)
 end
 
 
@@ -629,7 +634,7 @@ onObjectTriggerEffect(object, index)
  index: Index number for the trigger activated.
 
 function onObjectTriggerEffect(object, index)
- print("Loop " .. index .. " activated.")
+  return("Loop " .. index .. " activated.")
 end
 
 
@@ -679,10 +684,10 @@ function onPlayerAction(player, action, targets)
  or action == Player.Action.FlipIncrementalLeft
  or action == Player.Action.FlipIncrementalRight
  then
- return #targets <= 2
+  return #targets <= 2
  end
 
- return true
+  return true
 end
 
 Example
@@ -697,10 +702,10 @@ Only allow the black player (Game Master) to delete cards and decks.
  end
  end
 
- return false
+  return false
  end
 
- return true
+  return true
  end
 
 
@@ -714,7 +719,7 @@ onPlayerChangeColor(player_color)
  player_color: Player Color of the player who triggered the function.
 
 function onPlayerChangeColor(color)
- print(color)
+  return(color)
 end
 
 
@@ -735,8 +740,8 @@ onPlayerChangeTeam(player_color, team)
  Spades
 
 function onPlayerChangeTeam(player_color, team)
- print(player_color)
- print(team)
+  return(player_color)
+  return(team)
 end
 
 
@@ -751,8 +756,8 @@ onPlayerChatTyping(player, typing)
  typing: True if they just started typing, False if they just stopped.
 
 function onPlayerChatTyping(player, typing)
- print(player)
- print(typing)
+  return(player)
+  return(typing)
 end
 
 
@@ -793,9 +798,9 @@ When a player pings a location, print a message with the player's color and the 
 
 function onPlayerPing(player, position, object)
  if object then
- print(player.color .. " pinged " .. object.getName() .. " at " .. position:string())
+  return(player.color .. " pinged " .. object.getName() .. " at " .. position:string())
  else
- print(player.color .. " pinged " .. position:string())
+  return(player.color .. " pinged " .. position:string())
  end
 end
 
@@ -816,9 +821,9 @@ When a new turn starts, print whose turn ended and whose turn it now is:
 
 function onPlayerTurn(player, previous_player)
  if previous_player == nil then
- print(player.color .. " is going first. It's now their turn.")
+  return(player.color .. " is going first. It's now their turn.")
  else
- print(previous_player.color .. "'s turn is over. It's now " .. player.color .. "'s turn.")
+  return(previous_player.color .. "'s turn is over. It's now " .. player.color .. "'s turn.")
  end
 end
 
@@ -855,7 +860,7 @@ Example
 Returns a JSON encoding of a game state consisting of nested tables, strings, numbers and object references (encoded as GUIDs). In this example, some_object is an Object.
 
 function onSave()
- local state = {
+  local state = {
  questions = { -- nested table
  {
  question = "What day comes after Saturday?", -- string
@@ -870,7 +875,7 @@ function onSave()
  some_object = some_object.guid -- GUID (a string)
  }
  }
- return JSON.encode(state)
+  return JSON.encode(state)
 end
 
 Refer to onLoad(...) to see an example of this same save state structure being loaded. Subscribe to the onSave/onLoad example mod for a more functionally complete example.
@@ -887,7 +892,7 @@ onScriptingButtonDown(index, player_color)
  player_color: Player Color of the player who triggered the function.
 
 function onScriptingButtonDown(index, color)
- print(index)
+  return(index)
 end
 
 
@@ -902,7 +907,7 @@ onScriptingButtonUp(index, player_color)
  player_color: Player Color of the player who triggered the function.
 
 function onScriptingButtonUp(index, color)
- print(index)
+  return(index)
 end
 
 
@@ -923,7 +928,7 @@ local frame_count = 0
 function onFixedUpdate()
 frame_count = frame_count + 1
  if frame_count >= 180 then
- print("180 frames passed.")
+  return("180 frames passed.")
  frame_count = 0
  end
 end
@@ -954,9 +959,9 @@ Sort objects by value. Please note that, by default, objects do not have a value
 
 function onZoneGroupSort(zone, group, reversed)
  table.sort(group, function(a, b)
- return a.value < b.value
+  return a.value < b.value
  end)
- return group
+  return group
 end
 
 
@@ -975,8 +980,8 @@ tryObjectEnterContainer(container, object)
 Example
 
 function tryObjectEnterContainer(container, object)
- print(object.getName()) -- Print entering object's name
- return true -- Allows object to enter.
+  return(object.getName()) -- Print entering object's name
+  return true -- Allows object to enter.
 end
 
 
@@ -997,7 +1002,7 @@ Example
 Only allow the blue player to randomize objects.
 
 function tryObjectRandomize(object, player_color)
- return player_color == "Blue"
+  return player_color == "Blue"
 end
 
 
@@ -1022,7 +1027,7 @@ Example
 Only allow the blue player to rotate objects.
 
 function tryObjectRotate(object, spin, flip, player_color, old_spin, old_flip)
- return player_color == "Blue"
+  return player_color == "Blue"
 end
 
 ## Object Event Handler Details
@@ -1041,7 +1046,7 @@ onCollisionEnter(collision_info)
 
 -- Example Usage
 function onCollisionEnter(info)
- print(tostring(info.collision_object) .. " collided with " .. tostring(self))
+  return(tostring(info.collision_object) .. " collided with " .. tostring(self))
 end
 
 -- Example collision_info table
@@ -1068,7 +1073,7 @@ onCollisionExit(collision_info)
 
 -- Example Usage
 function onCollisionExit(info)
- print(tostring(info.collision_object) .. " stopped colliding with " .. tostring(self))
+  return(tostring(info.collision_object) .. " stopped colliding with " .. tostring(self))
 end
 
 -- Example collision_info table
@@ -1099,7 +1104,7 @@ onCollisionStay(collision_info)
 
 -- Example Usage
 function onCollisionStay(info)
- print(tostring(info.collision_object) .. " still colliding with " .. tostring(self))
+  return(tostring(info.collision_object) .. " still colliding with " .. tostring(self))
 end
 
 -- Example collision_info table
@@ -1126,7 +1131,7 @@ Example
 Print a message when the script-owner Object is destroyed.
 
 function onDestroy()
- print("This object was destroyed!")
+  return("This object was destroyed!")
 end
 
 
@@ -1140,7 +1145,7 @@ onDrop(player_color)
  player_color: Player Color of the Player.
 
 function onDrop(color)
- print(color)
+  return(color)
 end
 
 
@@ -1159,7 +1164,7 @@ Example
 Print the player color and magnitude of the flick:
 
 function onFlick(player_color, impulse)
- print(player_color .. " flicked with impulse " .. impulse:magnitude())
+  return(player_color .. " flicked with impulse " .. impulse:magnitude())
 end
 
 
@@ -1181,9 +1186,9 @@ Sort objects by value. Please note that, by default, objects do not have a value
 
 function onGroupSort(group, reversed)
  table.sort(group, function(a, b)
- return a.value < b.value
+  return a.value < b.value
  end)
- return group
+  return group
 end
 
 
@@ -1197,7 +1202,7 @@ onHover(player_color)
  player_color: Player Color of the player who moved the pointer over the script-owner Object.
 
 function onHover(player_color)
- print(player_color)
+  return(player_color)
 end
 
 
@@ -1218,7 +1223,7 @@ Example
 Print the player color and the number they typed:
 
 function onNumberTyped(player_color, number)
- print(player_color .. " typed " .. number)
+  return(player_color .. " typed " .. number)
 end
 
 Example
@@ -1227,8 +1232,8 @@ Prevent players drawing more than 2 cards at a time (from the script-owner Objec
 
 function onNumberTyped(player_color, number)
  if self.type == 'Deck' and number > 2 then
- print("Sorry. You can only draw a maximum of 2 cards.")
- return true
+  return("Sorry. You can only draw a maximum of 2 cards.")
+  return true
  end
 end
 
@@ -1243,7 +1248,7 @@ Example
 Print the script-owner Object's name and what page it changed to:
 
 function onPageChange()
- print(self.getName() .. " changed page to " .. self.Book.getPage())
+  return(self.getName() .. " changed page to " .. self.Book.getPage())
 end
 
 
@@ -1261,7 +1266,7 @@ Example
 Print the color of the player that peeked at the script-owner Object.
 
 function onPeek(player_color)
- print(player_color .. " peeked.")
+  return(player_color .. " peeked.")
 end
 
 
@@ -1275,7 +1280,7 @@ onPickUp(player_color)
  player_color: Player Color of the Player.
 
 function onPickUp(color)
- print(color)
+  return(color)
 end
 
 
@@ -1289,7 +1294,7 @@ onRandomize(player_color)
  player_color: Player Color of the player who triggered the function.
 
 function onRandomize(color)
- print(self.getName() .. " was randomized by " .. color)
+  return(self.getName() .. " was randomized by " .. color)
 end
 
 
@@ -1316,11 +1321,11 @@ When the script-owner Object is rotated, print which player was responsible and 
 
 function onRotate(spin, flip, player_color, old_spin, old_flip)
  if spin ~= old_spin then
- print(player_color .. " spun " .. tostring(self) .. " from " .. old_spin .. " degrees to " .. spin .. " degrees")
+  return(player_color .. " spun " .. tostring(self) .. " from " .. old_spin .. " degrees to " .. spin .. " degrees")
  end
 
  if flip ~= old_flip then
- print(player_color .. " flipped " .. tostring(self) .. " from " .. old_flip .. " degrees to " .. flip .. " degrees")
+  return(player_color .. " flipped " .. tostring(self) .. " from " .. old_flip .. " degrees to " .. flip .. " degrees")
  end
 end
 
@@ -1359,8 +1364,8 @@ Example
 Print the current and previous Object state GUIDs.
 
 function onStateChange(old_state_guid)
- print("New state GUID: " .. self.guid)
- print("Previous state GUID: " .. old_state_guid)
+  return("New state GUID: " .. self.guid)
+  return("Previous state GUID: " .. old_state_guid)
 end
 
 
@@ -1380,8 +1385,8 @@ Example
 Print the name of the object entering the script-owner container.
 
 function tryObjectEnter(object)
- print(object.getName())
- return true -- Allows the object to enter.
+  return(object.getName())
+  return true -- Allows the object to enter.
 end
 
 
@@ -1401,7 +1406,7 @@ Example
 Only allow the blue player to randomize the script-owner Object.
 
 function tryRandomize(player_color)
- return player_color == "Blue"
+  return player_color == "Blue"
 end
 
 
@@ -1425,5 +1430,5 @@ Example
 Only allow the blue player to rotate the script-owner Object.
 
 function tryRotate(spin, flip, player_color, old_spin, old_flip)
- return player_color == "Blue"
+  return player_color == "Blue"
 end
