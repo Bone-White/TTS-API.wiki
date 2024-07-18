@@ -443,7 +443,7 @@ If you wish to prevent the default behavior (e.g. drawing a card) then you may r
 
 **onObjectNumberTyped(object, player_color, number)**
 
-* `Object` **object*: The object the player was hovering over whilst typing a number.
+* `Object` **object**: The object the player was hovering over whilst typing a number.
 * `string` **player_color**: Player Color of the player that typed the number.
 * `number` **number_typed**: The number typed.
 
@@ -476,17 +476,17 @@ end
 
 Called when an object's Custom PDF page is changed.
 
-onObjectPageChange(object)
+**onObjectPageChange(object)**
 
- object: The object that's page changed.
+* `Object` **object**: The Object whose page was changed.
 
-Example
+**Example** log the name of the object and what page it changed to:
 
-log the name of the object and what page it changed to:
-
+```Lua
 function onObjectPageChange(object)
-  return(object.getName() .. " changed page to " .. object.Book.getPage())
+  log(object.getName() .. " changed page to " .. object.Book.getPage())
 end
+```
 
 
 ***
@@ -494,48 +494,52 @@ end
 
 Called when a player peeks at an Object.
 
-onObjectPeek(object, player)
+**onObjectPeek(object, player)**
 
- object: The Object that was peeked at.
- player_color: Player Color of the player that peeked.
+* `Object` **object**: The Object that was peeked at.
+* `string` **player_color**: Player Color of the player that peeked.
 
-Example
+**Example** log the color of the player that peeked at an object.
 
-log the color of the player that peeked at an object.
-
+```Lua
 function onObjectPeek(object, player_color)
-  return(player_color .. " peeked at an Object.")
+  log(player_color .. " peeked at logString(object)")
 end
+```
 
 
 ***
 ### onObjectPickUp(...)
 
-Called whenever a Player picks up an Object.
+Called after a Player picks up an Object.
 
-onObjectPickUp(player_color, object)
+**onObjectPickUp(player_color, object)**
 
- player_color: Player Color of the Player who picked up the object.
- object: Object which was picked up.
+* `string` **player_color**: Player Color of the Player who picked up the Object.
+* `Object` **object**: Object which was picked up.
 
+```Lua
 function onObjectPickUp(colorName, object)
-  return(colorName .. " picked up " .. object.getName())
+  log(colorName .. " picked up " .. logString(object))
 end
+```
 
 
 ***
 ### onObjectRandomize(...)
 
-Called when an Object is randomized. Like when shuffling a deck or shaking dice.
+Called when an Object is randomized. This includes shuffling/shaking/rolling a deck or dice.
 
-onObjectRandomize(object, player_color)
+**onObjectRandomize(object, player_color)**
 
- object: The Object which triggered this function.
- player_color: Player Color of the player who triggered the function.
+* `Object` **object**: The Object which triggered this function.
+* `string` **player_color**: Player Color of the Player who triggered the function.
 
-function onObjectRandomize(object, color)
-  return(object.getName() .. " was randomized by " .. color)
+```Lua
+function onObjectRandomize(object, player_color)
+  log(logString(object).." was randomized by " .. player_color)
 end
+```
 
 
 ***
@@ -543,32 +547,31 @@ end
 
 Called when a player rotates an object.
 
-Warning
+**Warning**
+> Only called in response to explicit player rotation actions. Will not be called when physics/collisions cause an object to rotate.
 
-Only called in response to explicit player rotation actions. Will not be called when physics/collisions cause an object to rotate.
+**onObjectRotate(object, spin, flip, player_color, old_spin, old_flip)**
 
-onObjectRotate(object, spin, flip, player_color, old_spin, old_flip)
+* `Object` **object**: The Object the Player is trying to rotate.
+* `number` **spin**: The Object's target spin (around Y-axis) rotation in degrees within the interval [0, 360).
+* `number` **flip**: The Object's target flip rotation in degrees within the interval [0, 360).
+* `string` **player_color**: Player Color of the Player that performed the rotation.
+* `number` **old_spin**: The Object's previous spin (around Y-axis) rotation in degrees within the interval [0, 360).
+* `number` **old_flip**: The Object's previous flip rotation in degrees within the interval [0, 360).
 
- object: The object the player is trying to rotate.
- spin: The object's target spin (around Y-axis) rotation in degrees within the interval [0, 360).
- flip: The object's target flip rotation in degrees within the interval [0, 360).
- player_color: Player Color of the player that performed the rotation.
- old_spin: The object's previous spin (around Y-axis) rotation in degrees within the interval [0, 360).
- old_flip: The object's previous flip rotation in degrees within the interval [0, 360).
+**Example** When an object is rotated, log which player was responsible and what rotation was performed.
 
-Example
-
-When an object is rotated, log which player was responsible and what rotation was performed.
-
+```Lua
 function onObjectRotate(object, spin, flip, player_color, old_spin, old_flip)
  if spin ~= old_spin then
-  return(player_color .. " spun " .. tostring(object) .. " from " .. old_spin .. " degrees to " .. spin .. " degrees")
+  return(player_color .. " spun " .. logString(object) .. " from " .. old_spin .. " degrees to " .. spin .. " degrees")
  end
 
  if flip ~= old_flip then
-  return(player_color .. " flipped " .. tostring(object) .. " from " .. old_flip .. " degrees to " .. flip .. " degrees")
+  return(player_color .. " flipped " .. logString(object) .. " from " .. old_flip .. " degrees to " .. flip .. " degrees")
  end
 end
+```
 
 
 ***
@@ -576,10 +579,10 @@ end
 
 Called when a search is finished on a container.
 
-onObjectSearchEnd(object, player_color)
+**onObjectSearchEnd(object, player_color)**
 
- object: The Object which was searched.
- player_color: Player Color of the player who triggered the function.
+* `Object` **object**: The Object which was searched.
+* `string` **player_color**: Player Color of the Player who triggered the function.
 
 
 ***
