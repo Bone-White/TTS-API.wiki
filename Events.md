@@ -19,6 +19,10 @@ There are three types of event handlers:
 * Global Event Handlers
 * Object Event Handlers
 
+# Event Handler Execution
+
+_Typically_, if there are multiple event handlers for the one event i.e. in an Object script and Global Script and/or multiple Object scripts, then all of these event handlers will be executed.
+
 **Info**
 > Some event handlers permit you to return a value in order to trigger an optional side effect. For example, returning false from a "try" event handler will prevent whatever action is being tried. If you return a value that triggers an optional side effect, then subsequent event handlers (for the same event occurrence) will not be executed.
 
