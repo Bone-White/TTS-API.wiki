@@ -6,7 +6,7 @@ Universal events apply to both Global and Object scripts. Should multiple script
 
 Called by TTS whenever the owning object loads.
 
-> `string` **script_state**: The object's loaded state. This is taken from the script owner's `.script_state` var.
+* `string` **script_state**: The Object's loaded state. This is taken from the script owner's `.script_state` var.
 
 ```Lua
 function onLoad(script_state)
@@ -18,7 +18,7 @@ end
 
 Called by TTS whenever an object has finished loading.
 
-> `Object` **obj**: A reference to the object that has finished loading.
+* `Object` **obj**: The Object that has finished loading.
 
 ```Lua
 function onObjectSpawn(obj)
