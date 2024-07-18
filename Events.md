@@ -40,6 +40,8 @@ Universal Event Handlers may be defined in the Global script and/or Object scrip
 
 Called when a player puts on or takes off their blindfold.
 
+**onBlindFold(player, blindfolded)**
+
 * `Player` **player**: The Player that has altered their blindfold
 * `bool` **blindfolded**: `true` if the player is putting on their blindfold. `false` if the player is taking off their blindfold
 
@@ -58,6 +60,8 @@ end
 ### onChat(...)
 
 Called when a user sends an in-game chat message.
+
+**onChat(message, sender)**
 
 * `string` **message**: The message the player sent via the Game chat window.
 * `Player` **sender**: The Player sending the chat message.
@@ -81,6 +85,8 @@ end
 
 Called when a custom message is received from an external process via the External Editor API.
 
+**onExternalMessage(data)**
+
 * `table` **data**: The message the player send via Game chat.
 
 **Example** Log the contents of received custom external messages:
@@ -95,67 +101,58 @@ end
 
 Called every physics tick (90 times a second). This is a frame independent onUpdate().
 
-Danger
+**Danger**
+> Due to the frequency at which this function is called, any implementation must be very simple/fast, in order to avoid slowing down your game.
 
-Due to the frequency at which this function is called, any implementation must be very simple/fast, in order to avoid slowing down your game.
-
-Example
-
-Print a message every 180 physics ticks.
-
+**Example** Print a message every 180 physics ticks.
+```Lua
 local tick_count = 0
 function onFixedUpdate()
- tick_count = tick_count + 1
- if tick_count >= 180 then
- print("180 physics ticks passed.")
- tick_count = 0
- end
+  tick_count = tick_count + 1
+  if tick_count >= 180 then
+    log(180 physics ticks passed.")
+    tick_count = 0
+  end
 end
-
+```
 
 ***
 ### onLoad(...)
 
-Global Script
+**Global Script**
 
 Called when a saved game (and all Objects it contains) have finished loading. This includes manually loaded games/saves, as well as when a user rewinds.
 
-Object Script
+**Object Script**
 
 This will be called when a saved game finishes loading or when the script-owner Object has finished loading for some other reason e.g. if the script-owner Object was pulled out of a container mid-game.
 
-onLoad(script_state)
+**onLoad(script_state)**
 
- script_state: The previously saved script state i.e. value returned from onSave(...), or an empty string if there is no saved script state available.
+* `string` **script_state**: The script owner's `.script_state` var. Tthis is an empty string if not otherwise set.
 
-Example
-
+**Example** 
 Decodes a JSON representation of a game state, consisting of nested tables, strings, numbers and object GUIDs. Then obtains an Object from the saved GUID.
 
+```Lua
 local some_object -- We'll store an object reference to use later.
-
 function onLoad(script_state)
- -- JSON decode our saved state
- local state = JSON.decode(script_state)
+  -- JSON decode our saved state
+  local state = JSON.decode(script_state)
 
- -- In this example, we're assuming the existence of some specific saved state data.
- local questions = state.questions -- access a nested table
+  -- In this example, we're assuming the existence of some specific saved state data.
+  local questions = state.questions -- access a nested table
 
- for _, qa in ipairs(state.questions) do
- print("Question: " .. qa.question)
- print("Answer: " .. qa.answer)
- end
+  for _, qa in ipairs(state.questions) do
+    log("Question: " .. qa.question)
+    log("Answer: " .. qa.answer)
+  end
 
- some_object = getObjectFromGUID(state.guids.some_object)
+  some_object = getObjectFromGUID(state.guids.some_object_guid)
 
- -- Let's highlight some_object a random color.
- -- Because why not.
-
- local colors = {'Blue', 'Yellow', 'Green'}
- some_object.highlightOn(colors[math.random(1, 3)])
-
- return JSON.encode(state)
+  some_object.highlightOn("Blue", 5)
 end
+```
 
 Refer to onSave(...) to see an example of how this same save state structure could be created. Subscribe to the onSave/onLoad example mod for a more functionally complete example.
 
@@ -165,27 +162,31 @@ Refer to onSave(...) to see an example of how this same save state structure cou
 
 Called when an Object starts colliding with a collision registered Object.
 
-onObjectCollisionEnter(registered_object, collision_info)
+**onObjectCollisionEnter(registered_object, collision_info)**
 
- registered_object: The object registered to receive collision events.
- collision_info: A table containing data about the collision.
- collision_info.collision_object: Object coming into contact with registered_object.
- collision_info.contact_points: Table/array full of contact points, where each 3D point is represented by a (number indexed) table, not a Vector.
- collision_info.relative_velocity: Table (number indexed) representation of a 3D vector (but not a Vector) indicating the direction and magnitude of the collision.
+* `Object` **registered_object**: The object registered to receive collision events.
+* `table` **collision_info**: A table containing data about the collision:
+  * `Object` **collision_object**: Object coming into contact with `registered_object`.
+  * `table` **contact_points**: Table/array full of contact points, where each 3D point is represented by a (number indexed) table, not a Vector.
+  * `table` **relative_velocity**: Table (number indexed) representation of a 3D vector (but not a Vector) indicating the direction and magnitude of the collision.
 
+```Lua
 -- Example Usage
-function onObjectCollisionEnter(registered_object, info)
- print(tostring(info.collision_object) .. " collided with " .. tostring(registered_object))
+function onObjectCollisionEnter(registered_object, collision_info)
+ log(tostring(collision_info.collision_object) .. " collided with " .. tostring(registered_object))
 end
+```
 
+```Lua
 -- Example collision_info table
 {
- collision_object = objectReference,
- contact_points = {
- {5, 0, -2}
- },
- relative_velocity = {0, 20, 0}
+  collision_object = objectReference,
+  contact_points = {
+    {5, 0, -2}
+  },
+  relative_velocity = {0, 20, 0}
 }
+```
 
 
 ***
@@ -193,27 +194,31 @@ end
 
 Called when an Object stops colliding with a collision registered Object.
 
-onObjectCollisionExit(registered_object, collision_info)
+**onObjectCollisionExit(registered_object, collision_info)**
 
- registered_object: The object registered to receive collision events.
- collision_info: A table containing data about the collision.
- collision_info.collision_object: Object leaving contact with registered_object.
- collision_info.contact_points: Table/array full of contact points, where each 3D point is represented by a (number indexed) table, not a Vector.
- collision_info.relative_velocity: Table (number indexed) representation of a 3D vector (but not a Vector) indicating the velocity of the object that has moved out of contact.
+* `Object` **registered_object**: The object registered to receive collision events.
+* `table` **collision_info**: A table containing data about the collision.
+  * `Object` **collision_object**: Object leaving contact with `registered_object`.
+  * `table` **contact_points**: Table/array full of contact points, where each 3D point is represented by a (number indexed) table, not a Vector.
+  * `table` **relative_velocity**: Table (number indexed) representation of a 3D vector (but not a Vector) indicating the velocity of the object that has moved out of contact.
 
+```
 -- Example Usage
 function onObjectCollisionExit(registered_object, info)
- print(tostring(info.collision_object) .. " stopped colliding with " .. tostring(registered_object))
+  print(tostring(info.collision_object) .. " stopped colliding with " .. tostring(registered_object))
 end
+```
 
+```Lua
 -- Example collision_info table
 {
- collision_object = objectReference,
- contact_points = {
- {5, 0, -2}
- },
- relative_velocity = {0, 20, 0}
+  collision_object = objectReference,
+  contact_points = {
+    {5, 0, -2}
+  },
+  relative_velocity = {0, 20, 0}
 }
+```
 
 
 ***
@@ -221,31 +226,35 @@ end
 
 Called every frame that an Object is colliding with a collision registered Object.
 
-Warning
+**Warning**
 
-Due to the frequency at which this function may be called, any implementation must be very simple/fast, in order to avoid slowing down your game.
+> Due to the frequency at which this function may be called, any implementation must be very simple/fast, in order to avoid slowing down your game.
 
-onObjectCollisionStay(registered_object, collision_info)
+**onObjectCollisionStay(registered_object, collision_info)**
 
- registered_object: The object registered to receive collision events.
- collision_info: A table containing data about the collision.
- collision_info.collision_object: Object coming into contact with registered_object.
- collision_info.contact_points: Table/array full of contact points, where each 3D point is represented by a (number indexed) table, not a Vector.
- collision_info.relative_velocity: Table (number indexed) representation of a 3D vector (but not a Vector) indicating the direction and magnitude of the collision.
+* `Object` **registered_object**: The object registered to receive collision events.
+* `table` **collision_info**: A table containing data about the collision.
+  * `Object` **collision_object**: Object coming into contact with `registered_object`.
+  * `table` **contact_points**: Table/array full of contact points, where each 3D point is represented by a (number indexed) table, not a Vector.
+  * `table` **relative_velocity**: Table (number indexed) representation of a 3D vector (but not a Vector) indicating the direction and magnitude of the collision.
 
+```Lua
 -- Example Usage
 function onObjectCollisionStay(registered_object, info)
- print(tostring(info.collision_object) .. " still colliding with " .. tostring(registered_object))
+  print(tostring(info.collision_object) .. " still colliding with " .. tostring(registered_object))
 end
+```
 
+```Lua
 -- Example collision_info table
 {
- collision_object = objectReference,
- contact_points = {
- {5, 0, -2}
- },
- relative_velocity = {0, 20, 0}
+  collision_object = objectReference,
+  contact_points = {
+    {5, 0, -2}
+  },
+  relative_velocity = {0, 20, 0}
 }
+```
 
 
 ***
