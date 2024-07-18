@@ -48,11 +48,11 @@ Called when a player puts on or takes off their blindfold.
 **Example** Print a message indicating which player put on or took off their blindfold:
 ```Lua
 function onBlindfold(player, blindfolded)
-    if blindfolded then
-        print(player.color .. " put their blindfold on.")
-    else
-        print(player.color .. " took their blindfold off.")
-    end
+  if blindfolded then
+    print(player.color .. " put their blindfold on.")
+  else
+    print(player.color .. " took their blindfold off.")
+  end
 end
 ```
 
@@ -71,12 +71,12 @@ Called when a user sends an in-game chat message.
 **Example** Prevent the blue player from sending messages to other player's. Instead print the message to the host. Permit chat from all other players:
 ```Lua
 function onChat(message, sender)
-    if sender.color == "Blue" then
-        print("Blue said: " .. message)
-        return false
-    end
+  if sender.color == "Blue" then
+    print("Blue said: " .. message)
+    return false
+  end
 
-    return true
+  return true
 end
 ```
 
@@ -173,7 +173,7 @@ Called when an Object starts colliding with a collision registered Object.
 ```Lua
 -- Example Usage
 function onObjectCollisionEnter(registered_object, collision_info)
- log(tostring(collision_info.collision_object) .. " collided with " .. tostring(registered_object))
+  log(tostring(collision_info.collision_object) .. " collided with " .. tostring(registered_object))
 end
 ```
 
