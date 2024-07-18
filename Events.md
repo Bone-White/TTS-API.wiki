@@ -266,9 +266,9 @@ The Object reference (object) is valid in this callback, but won't be valid next
 
 This event fires immediately before the Object’s onDestroy().
 
-**onObjectDestroy(object)((
+**onObjectDestroy(object)**
 
-* `Objct` **object**: The object that is about to be destroyed.
+* `Object` **object**: The object that is about to be destroyed.
 
 **Example** Print the name of the Object which is about to be destroyed:
 ```Lua
