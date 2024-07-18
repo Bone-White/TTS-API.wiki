@@ -202,7 +202,7 @@ Called when an Object stops colliding with a collision registered Object.
   * `table` **contact_points**: Table/array full of contact points, where each 3D point is represented by a (number indexed) table, not a Vector.
   * `table` **relative_velocity**: Table (number indexed) representation of a 3D vector (but not a Vector) indicating the velocity of the object that has moved out of contact.
 
-```
+```Lua
 -- Example Usage
 function onObjectCollisionExit(registered_object, info)
   log(tostring(info.collision_object) .. " stopped colliding with " .. tostring(registered_object))
