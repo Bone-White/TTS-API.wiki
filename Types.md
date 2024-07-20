@@ -10,8 +10,8 @@ These types are all part of every Lua implementation. A Lua Type is the `string`
 | `bool` | true or false value | `true` |
 | `string` | A series of characters | `"Hello."` |
 | `table` | A container with keys and values | `{a = "Apple", b = "Banana"}` |
-| `function` | See section Function for more info | `function myFunc() end` |
-| `userdata` | See section Userdata for more info |  |
+| `function` | See [#Function](#Function) for more info | `function myFunc() end` |
+| `userdata` | See [#Userdata](#Userdata) for more info |  |
 
 > For more information on a Lua Type, you can refer to the relevant Lua documentation.
 
@@ -21,10 +21,10 @@ Technically the Custom Types that the API lists are all either `table` or `userd
 
 | Custom Type | Description | Example |
 | --- | --- | --- |
-| `Vector` | See section Vector for more info | `Vector(0,1,2)` |
-| `Color` | See section Color for more info | `Color(1,0.5,0,1)` |
-| `Object` | An in-game physical Object. Sometimes Global | `Global` / `self` |
-| `Player` | An in-game Player. See Player for more info | `Player["White"]` |
+| `Vector` | See [#Vector](#Vector) for more info | `Vector(0,1,2)` |
+| `Color` | See [#Color](#Color) for more info | `Color(1,0.5,0,1)` |
+| `Object` | An in-game physical [Object](Object). Sometimes Global | `Global` / `self` |
+| `Player` | An in-game Player. See [#Player](#Player) for more info | `Player["White"]` |
 | `variable` / `var` | A combination of other types, see function breakdown for more details |  |
 
 > For more information on a Custom Type, you can read below or refer to dedicated parts of the API.
@@ -102,7 +102,7 @@ printToAll("Test", "Green")
 
 ## Vector
 
-A [Vector](Vector) is a type of `table` with x, y, and z keys that is used to define a position, rotation or direction.
+A [Vector](Vector) is a specific Class (`table`) with x, y, and z keys that is used to define a position, rotation or direction.
 
 You can use the Vector class to manipulate vectors.
 
