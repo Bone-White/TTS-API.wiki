@@ -45,8 +45,10 @@ Called when a player puts on or takes off their blindfold.
 * `Player` **player**: The Player that has altered their blindfold
 * `bool` **blindfolded**: `true` if the player is putting on their blindfold. `false` if the player is taking off their blindfold
 
-**Example** log a message indicating which player put on or took off their blindfold:
+**Example** 
 ```Lua
+-- Example usage
+-- log a message indicating which Player put on or took off their blindfold
 function onBlindfold(player, blindfolded)
   if blindfolded then
     log(player.color .. " put their blindfold on.")
@@ -68,8 +70,9 @@ Called when a user sends an in-game chat message.
 
 > `return false` to prevent the message appearing in the Game chat window.
 
-**Example** Prevent the blue player from sending messages to other player's. Instead log the message to the host. Permit chat from all other players:
 ```Lua
+-- Example usage
+-- Prevent the Blue Player from sending messages to other Players. Instead log the message to the host. Permit chat from all other players
 function onChat(message, sender)
   if sender.color == "Blue" then
     log("Blue said: " .. message)
@@ -89,8 +92,9 @@ Called when a custom message is received from an external process via the Extern
 
 * `table` **data**: The message the player send via Game chat.
 
-**Example** Log the contents of received custom external messages:
 ```Lua
+-- Example usage
+-- log the contents of received custom external messages
 function onExternalMessage(data)
   log(data, "External message data")
 end
@@ -104,8 +108,9 @@ Called every physics tick (90 times a second). This is a frame independent onUpd
 **Danger**
 > Due to the frequency at which this function is called, any implementation must be very simple/fast, in order to avoid slowing down your game.
 
-**Example** log a message every 180 physics ticks.
 ```Lua
+-- Example usage
+-- log a message every 180 physics ticks
 local tick_count = 0
 function onFixedUpdate()
   tick_count = tick_count + 1
@@ -131,10 +136,9 @@ This will be called when a saved game finishes loading or when the script-owner 
 
 * `string` **script_state**: The script owner's `.script_state` var. Tthis is an empty string if not otherwise set.
 
-**Example** 
-Decodes a JSON representation of a game state, consisting of nested tables, strings, numbers and object GUIDs. Then obtains an Object from the saved GUID.
-
 ```Lua
+-- Example usage
+-- Decodes a JSON representation of a game state, consisting of nested tables, strings, numbers and object GUIDs. Then obtains an Object from the saved GUID.
 local some_object -- We'll store an object reference to use later.
 function onLoad(script_state)
   -- JSON decode our saved state
@@ -269,8 +273,9 @@ This event fires immediately before the Object’s onDestroy().
 
 * `Object` **object**: The object that is about to be destroyed.
 
-**Example** log the name of the Object which is about to be destroyed:
 ```Lua
+-- Example usage
+-- log the name of the Object which is about to be destroyed:
 function onObjectDestroy(object)
   log(object.getName())
 end
@@ -288,6 +293,8 @@ Called when an object is dropped by a player.
 * `Object` **object**: The Object in game which was dropped.
 
 ```Lua
+-- Example usage
+-- log the player color who dropped an Object, and the logString of that Object
 function onObjectDrop(player_color, object)
   log(player_color.. " dropped " .. logString(object))
 end
@@ -297,16 +304,16 @@ end
 ***
 ### onObjectEnterContainer(...)
 
-Called when an object enters a container.
+Called after an object enters a container.
 
 **onObjectEnterContainer(container, object)**
 
 * `Object` **container**: Container Object that was entered.
 * `Object` **object**: Object that entered the container.
 
-**Example** When an object enters a container, log a message showing which objects interacted:
-
 ```Lua
+-- Example usage
+-- After an object enters a container, log a message showing which Objects interacted:
 function onObjectEnterContainer(container, object)
   log("Object " .. tostring(object).. " entered container " .. tostring(container))
 end
@@ -316,7 +323,7 @@ end
 ***
 ### onObjectEnterZone(...)
 
-Called when an object enters a zone.
+Called after an object enters a zone.
 
 _Important_
 
@@ -327,9 +334,9 @@ _Important_
 * `Object` **zone**: Zone Object that was entered.
 * `Object` **object**: Object that entered the zone.
 
-**Example** When an object enters a zone, log a message showing which objects interacted:
-
 ```Lua
+-- Example usage
+-- After an object enters a zone, log a message showing which objects interacted:
 function onObjectEnterZone(zone, object)
   log("Object " .. tostring(object) .. " entered Zone " .. tostring(zone))
 end
@@ -347,9 +354,9 @@ Called whenever a player flicks flicks an object.
 * `string` **player_color**: Player Color of the player who flicked an object.
 * `Vector` **impulse_vector**: The impulse applied to the object.
 
-**Example** Log the Player Color, type of the flicked object, and magnitude of the flick:
-
 ```Lua
+-- Example usage
+-- log the Player Color, type of the flicked object, and magnitude of the flick
 function onObjectFlick(object, player_color, impulse_vector)
   log(player_color .. " flicked a " .. object.type .. " with impulse " .. impulse_vector:magnitude())
 end
@@ -359,7 +366,7 @@ end
 ***
 ### onObjectHover(...)
 
-Called when the object being hovered over by a player's pointer (cursor) changes.
+Called after the object being hovered over by a player's pointer (cursor) changes.
 
 **Tip**
 > Objects which have no collider, or Objects whose `.interactable == false` are not ignored for this Event.
@@ -369,9 +376,12 @@ Called when the object being hovered over by a player's pointer (cursor) changes
 * `string` **player_color**: Player Color of the player who moved their pointer over an object.
 * `Object` **object**: Object the player's pointer is hovering over, or `nil` when a player moves their pointer such that it is no longer hovering over an object.
 
-**Example** Each time a player hovers over an object, log the Player Color and the Object of the object being hovered over. If a player moves their cursor such that they're no longer hovering over an object, log "Nothing" instead of the Object.
+**Example** 
 
 ```Lua
+-- Example usage
+-- Each time a Player hovers over an object, log their Player Color and the Object being hovered over
+-- If a Player moves their cursor such that they're no longer hovering over an object, log "Nothing" instead of the Object
 function onObjectHover(player_color, object)
   if object == nil then
     log(player_color .. " hovered over Nothing")
@@ -385,15 +395,17 @@ end
 ***
 ### onObjectLeaveContainer(...)
 
-Called when an object leaves a container.
+Called after an object leaves a container.
 
 onObjectLeaveContainer(container, object)
 * `Object` object_container: Container the object left.
 * `Object` object_left: Object that left the container.
 
-**Example** Each time an object leaves a container, log the object and the container it left:
+**Example** 
 
 ```Lua
+-- Example usage
+-- After an Object leaves a container, log the Object and the Container it left:
 function onObjectLeaveContainer(object_container, object_left)
   log("Object " .. logString(object_left) .. " left container " .. logString(object_container))
 end
@@ -403,16 +415,16 @@ end
 ***
 ### onObjectLeaveZone(...)
 
-Called when an object leaves a zone.
+Called after an object leaves a zone.
 
 **onObjectLeaveZone(zone, object)**
 
 * `Object` **zone**: Zone that was left.
 * `Object` **object**: The object that left.
 
-**Example** Each time an object leaves a zone, log the object and the zone it left.
-
 ```Lua
+-- Example usage
+-- After an Object leaves a Zone, log the Object and the Zone it left.
 function onObjectLeaveZone(zone, object)
   log("Object " .. logString(object) .. " left zone " .. logString(zone))
 end
@@ -429,6 +441,7 @@ Called whenever the looping effect of an AssetBundle is activated.
 * `number` **index**: Index number for the loop activated. The first index is 0.
 
 ```Lua
+-- Example usage
 function onObjectLoopingEffect(object, index)
   log("Loop " .. index .. " activated.")
 end
@@ -438,9 +451,7 @@ end
 ***
 ### onObjectNumberTyped(...)
 
-Called when a player types a number whilst hovering over an object.
-
-If you wish to prevent the default behavior (e.g. drawing a card) then you may return `true` to indicate you've handled the event yourself.
+Called after a player types a number whilst hovering over an object, but before any default behaviour would be caused by this interaction (e.g. drawing cards from a deck)
 
 **onObjectNumberTyped(object, player_color, number)**
 
@@ -448,20 +459,23 @@ If you wish to prevent the default behavior (e.g. drawing a card) then you may r
 * `string` **player_color**: Player Color of the player that typed the number.
 * `number` **number_typed**: The number typed.
 
+> `return true` to prevent the default behaviour.
+
 **Tip**
 > This Event only triggers for objects that have default behaviour when hovering and typing a number (typically containers). You can make this event called by other objects by setting their `.max_typed_number` to a value greater than 0.
 
-**Example** log the Player Color, the number they entered and the type of object being hovered over:
 
 ```Lua
+-- Example usage
+-- log the Player Color, the number they entered and the type of Object being hovered over
 function onObjectNumberTyped(object, player_color, number_typed)
   log(player_color .. " typed " .. number_typed .. " whilst hovering over a " .. object.type)
 end
 ```
 
-**Example** Prevent players drawing more than 2 cards at a time, and send them a message if they attempt to do so:
-
 ```Lua
+-- Example usage
+-- Prevent Players drawing more than 2 cards at a time, and send them a message if they attempt to do so
 function onObjectNumberTyped(object, player_color, number_typed)
   if object.type == 'Deck' and number_typed > 2 then
     printToColor("You can only draw a maximum of 2 cards.", player_color)
@@ -480,9 +494,9 @@ Called when an object's Custom PDF page is changed.
 
 * `Object` **object**: The Object whose page was changed.
 
-**Example** log the name of the object and what page it changed to:
-
 ```Lua
+-- Example usage
+-- log the name of the Object and which page it changed to
 function onObjectPageChange(object)
   log(object.getName() .. " changed page to " .. object.Book.getPage())
 end
@@ -499,11 +513,11 @@ Called when a player peeks at an Object.
 * `Object` **object**: The Object that was peeked at.
 * `string` **player_color**: Player Color of the player that peeked.
 
-**Example** log the color of the player that peeked at an object.
-
 ```Lua
+-- Example usage
+-- log the color of the Player that peeked at an Object, and the logString of that Object
 function onObjectPeek(object, player_color)
-  log(player_color .. " peeked at logString(object)")
+  log(player_color .. " peeked at "..logString(object))
 end
 ```
 
@@ -519,8 +533,10 @@ Called after a Player picks up an Object.
 * `Object` **object**: Object which was picked up.
 
 ```Lua
-function onObjectPickUp(colorName, object)
-  log(colorName .. " picked up " .. logString(object))
+-- Example usage
+-- log the color of the Player that picked up an Object, and the logString of that Object
+function onObjectPickUp(player_color, object)
+  log(player_color .. " picked up " .. logString(object))
 end
 ```
 
@@ -536,11 +552,12 @@ Called when an Object is randomized. This includes shuffling/shaking/rolling a d
 * `string` **player_color**: Player Color of the Player who triggered the function.
 
 ```Lua
+-- Example usage
+-- log the color of the Player that randomized an Object, and the logString of that Object
 function onObjectRandomize(object, player_color)
   log(logString(object).." was randomized by " .. player_color)
 end
 ```
-
 
 ***
 ### onObjectRotate(...)
@@ -559,9 +576,9 @@ Called when a player rotates an object.
 * `number` **old_spin**: The Object's previous spin (around Y-axis) rotation in degrees within the interval [0, 360).
 * `number` **old_flip**: The Object's previous flip rotation in degrees within the interval [0, 360).
 
-**Example** When an object is rotated, log which player was responsible and what rotation was performed.
-
 ```Lua
+-- Example usage
+-- When an object is rotated, log which Player Color was responsible and which rotation was performed.
 function onObjectRotate(object, spin, flip, player_color, old_spin, old_flip)
  if spin ~= old_spin then
   log(player_color .. " spun " .. logString(object) .. " from " .. old_spin .. " degrees to " .. spin .. " degrees")
@@ -622,9 +639,9 @@ Called after an object changes state.
 * `Object` **object**: The new Object that spawned as a result of the state change.
 * `string` **old_state_guid**: The GUID of previous state/Object.
 
-**Example** log the current and previous Object state GUIDs.
-
 ```Lua
+-- Example usage
+-- log the current Object's GUID and previous state's GUID.
 function onObjectStateChange(object, old_state_guid)
   log("New state GUID: " .. object.guid)
   log("Previous state GUID: " .. old_state_guid)
@@ -662,9 +679,7 @@ Called when a player attempts to perform an action.
 * `number` **action**: Action that is being attempted.
 * `table` **targets**: List of objects which are the target of the action being attempted.
 
-
-***
-### Actions
+**Actions**
 
 The action parameter will be provided as an equal to a Player.Action.* property e.g. Player.Action.FlipOver.
 
@@ -686,9 +701,9 @@ RotateOver Rotate the targets 180 degrees around the scene's Y-axis.
 Select Add the targets to the player's selection.
 Under Move the targets underneath objects below them on table.
 
-**Example** Prevent more than 2 objects being flipped over at a time.
-
 ```Lua
+-- Example usage
+-- Prevent more than 2 objects being flipped over in the same Action.
 function onPlayerAction(player, action, targets)
   if action == Player.Action.FlipOver
   or action == Player.Action.FlipIncrementalLeft
@@ -701,9 +716,9 @@ function onPlayerAction(player, action, targets)
 end
 ```
 
-**Example** Only allow the black player (Game Master) to delete cards and decks.
-
 ```Lua
+-- Example usage
+-- Only allow the Black Player (Game Master) to delete Cards and Decks.
 function onPlayerAction(player, action, targets)
   if action == Player.Action.Delete and player.color ~= "Black" then
     for _, target in ipairs(targets) do
@@ -809,9 +824,9 @@ Called when a player pings a location.
 * `Vector` **position**: The location that was pinged.
 * `Object` **object**: If the player pinged on top of an object, that object.
 
-**Example** When a player pings a location, log a message with the player's color and the coordinates pinged.
-
 ```Lua
+-- Example usage
+-- When a Player pings a location, log a message with their Player Color and the coordinates pinged.
 function onPlayerPing(player, position, object)
   if object then
     log(player.color .. " pinged " .. object.getName() .. " at " .. position:string())
@@ -832,9 +847,9 @@ Called at the start of a player's turn. Turns must be enabled.
 * `Player` **player**: Player whose turn is starting.
 * `Player` **previous_player**: Player whose turn just finished, or nil if this is the first turn.
 
-**Example** When a new turn starts, log whose turn ended and whose turn it now is:
-
 ```Lua
+-- Example usage
+-- When a new turn starts, log whose turn ended and whose turn it now is:
 function onPlayerTurn(player, previous_player)
   if previous_player == nil then
     log(player.color .. " is going first. It's now their turn.")
@@ -870,9 +885,10 @@ In addition to saves and rewind checkpoints, this event handler will also be cal
 
 In this context "Save" is referring to saving your script only. Save & Play will in fact reload your game, discarding any non-scripting changes made since the game was last (manually) loaded/saved.
 
-**Example** Returns a JSON encoding of a game state consisting of nested tables, strings, numbers and object references (encoded as GUIDs). In this example, some_object is an Object.
-
 ```Lua
+-- Example usage
+-- Returns a JSON encoding of a game state consisting of nested tables, strings, numbers and object references (encoded as GUIDs)
+-- In this example, some_object is an Object
 function onSave()
   local state = {
     questions = { -- nested table
@@ -918,7 +934,7 @@ end
 
 Called when a scripting button (numpad by default) is released. The index range that is returned is 1-10.
 
-onScriptingButtonUp(index, player_color)
+**onScriptingButtonUp(index, player_color)**
 
 * `number` **index**: Index number, representing which key was released.
 * `string` **player_color**: Player Color of the player who triggered the function.
@@ -935,13 +951,12 @@ end
 
 Called every frame.
 
-Danger
-
-Due to the frequency at which this function is called, any implementation must be very simple/fast, in order to avoid slowing down your game.
-
-**Example** log a message every 180 frames.
+**Danger**
+> Due to the frequency at which this function is called, any implementation must be very simple/fast, in order to avoid slowing down your game.
 
 ```Lua
+-- Example usage
+-- log a message every 180 frames.
 local frame_count = 0
 function onFixedUpdate()
   frame_count = frame_count + 1
@@ -972,9 +987,9 @@ Return a table of objects (those provided in group) to override the layout zone'
 * `Table` **group**: List of objects that are being grouped together in the layout zone.
 * `Object` **reversed**: Whether the layout zone has been configured to sort in reverse.
 
-**Example** Sort objects by value. Please note that, by default, objects do not have a value. You'd have to assign your objects values first.
-
 ```Lua
+-- Example usage
+-- Sort objects by value. Please note that, by default, objects do not have a value. You'd have to assign your objects values first.
 function onZoneGroupSort(zone, group, reversed)
  table.sort(group, function(a, b)
   return a.value < b.value
@@ -996,8 +1011,6 @@ Called when an object attempts to enter a container.
 * `Object` **container**: The container the Object is trying to enter.
 * `Object` **object**: The Object entering the container.
 
-**Example**
-
 ```Lua
 function tryObjectEnterContainer(container, object)
   log(object.getName()) -- log entering object's name
@@ -1018,9 +1031,9 @@ Called when a player attempts to randomize an Object.
 * `Object` **object**: The Object the player is trying to randomize.
 * `string` **player_color**: Player Color of the player that is attempting the randomization.
 
-**Example** Only allow the blue player to randomize objects.
-
 ```Lua
+-- Example usage
+-- Only allow the Blue Player to randomize objects.
 function tryObjectRandomize(object, player_color)
   return player_color == "Blue"
 end
@@ -1043,9 +1056,9 @@ Called when a player attempts to rotate an object.
 * `number` **old_spin**: The object's current spin (around Y-axis) rotation in degrees within the interval [0, 360].
 * `number` **old_flip**: The object's current flip rotation in degrees within the interval [0, 360].
 
-**Example** Only allow the blue player to rotate objects.
-
 ```Lua
+-- Example usage
+-- Only allow the blue player to rotate objects.
 function tryObjectRotate(object, spin, flip, player_color, old_spin, old_flip)
   return player_color == "Blue"
 end
@@ -1075,11 +1088,11 @@ end
 ```Lua
 -- Example collision_info table
 {
- collision_object = objectReference,
- contact_points = {
- {5, 0, -2}
- },
- relative_velocity = {0, 20, 0}
+  collision_object = objectReference,
+  contact_points = {
+    {5, 0, -2}
+  },
+  relative_velocity = {0, 20, 0}
 }
 ```
 
@@ -1106,11 +1119,11 @@ end
 ```Lua
 -- Example collision_info table
 {
- collision_object = objectReference,
- contact_points = {
- {5, 0, -2}
- },
- relative_velocity = {0, 20, 0}
+  collision_object = objectReference,
+  contact_points = {
+    {5, 0, -2}
+  },
+  relative_velocity = {0, 20, 0}
 }
 ```
 
@@ -1140,11 +1153,11 @@ end
 ```Lua
 -- Example collision_info table
 {
- collision_object = objectReference,
- contact_points = {
- {5, 0, -2}
- },
- relative_velocity = {0, 20, 0}
+  collision_object = objectReference,
+  contact_points = {
+    {5, 0, -2}
+  },
+  relative_velocity = {0, 20, 0}
 }
 ```
 
@@ -1158,9 +1171,9 @@ The self (the script-owner Object) is valid in this callback, but won't be valid
 
 This event fires immediately after onObjectDestroy().
 
-**Example** log a message when the script-owner Object is destroyed.
-
 ```Lua
+-- Example usage
+-- log a message when the script-owner Object is destroyed.
 function onDestroy()
   log("This object was destroyed!")
 end
@@ -1193,9 +1206,9 @@ Called when a player flicks the script-owner Object.
 * `string` **player_color**: Player Color of the player who flicked the script-owner Object.
 * `table` **impulse**: The impulse applied to the script-owner Object.
 
-**Example** log the Player Color and magnitude of the flick:
-
 ```Lua
+-- Example usage
+-- log the Player Color and magnitude of the flick:
 function onFlick(player_color, impulse)
   log(player_color .. " flicked with impulse " .. impulse:magnitude())
 end
@@ -1214,13 +1227,13 @@ Return a table of objects (those provided in group) to override the layout zone'
 * `table` **group**: List of objects that are being grouped together in the layout zone.
 * `bool` **reversed**: Whether the layout zone has been configured to sort in reverse.
 
-**Example** Sort objects by value. Please note that, by default, objects do not have a value. You'd have to assign your objects values first.
-
 ```Lua
+-- Example usage
+-- Sort objects by value. Please note that most Objects do not have a value by default. You'd have to assign your Objects' values first.
 function onGroupSort(group, reversed)
- table.sort(group, function(a, b)
-  return a.value < b.value
- end)
+  table.sort(group, function(a, b)
+    return a.value < b.value
+  end)
   return group
 end
 ```
@@ -1247,28 +1260,31 @@ end
 
 Called when a player types a number whilst hovering over the script-owner Object.
 
-If you wish to prevent the default behavior (e.g. drawing a card, if the script-owner Object is a deck) then you may return `true` to indicate you've handled the event yourself.
-
 **onNumberTyped(player_color, number)**
 
 * `string` **player_color**: Player Color of the player that typed the number.
 * `number` **number**: The number typed.
 
-**Example** log the Player Color and the number they typed:
+> `return true` to prevent the default behaviour.
+
+**Tip**
+> This Event only triggers for objects that have default behaviour when hovering and typing a number (typically containers). You can make this event called by other objects by setting their `.max_typed_number` to a value greater than 0.
 
 ```Lua
+-- Example usage
+-- log the Player Color and the number they typed:
 function onNumberTyped(player_color, number)
   log(player_color .. " typed " .. number)
 end
 
-**Example** Prevent players drawing more than 2 cards at a time (from the script-owner Object):
-
 ```Lua
+-- Example usage
+-- Prevent players drawing more than 2 cards at a time (from the script-owner Object):
 function onNumberTyped(player_color, number)
- if self.type == 'Deck' and number > 2 then
-  log("Sorry. You can only draw a maximum of 2 cards.")
-  return true
- end
+  if self.type == "Deck" and number > 2 then
+    log("Sorry. You can only draw a maximum of 2 cards.")
+    return true
+  end
 end
 ```
 
@@ -1278,9 +1294,9 @@ end
 
 Called when the script-owner Custom PDF's page is changed.
 
-**Example** log the script-owner Object's name and what page it changed to:
-
 ```Lua
+-- Example usage
+-- log the script-owner Object's name and what page it changed to:
 function onPageChange()
   log(self.getName() .. " changed page to " .. self.Book.getPage())
 end
@@ -1296,9 +1312,9 @@ Called when a player peeks at the script-owner Object.
 
 * `string` **player_color**: Player Color of the player that peeked.
 
-**Example** log the color of the player that peeked at the script-owner Object.
-
 ```Lua
+-- Example usage
+-- log the color of the player that peeked at the script-owner Object.
 function onPeek(player_color)
   log(player_color .. " peeked.")
 end
@@ -1353,17 +1369,17 @@ Called when a player rotates script-owner Object.
 * `number` **old_spin**: The script-owner Object's previous spin (around Y-axis) rotation in degrees within the interval [0, 360].
 * `number` **old_flip**: The script-owner Object's previous flip rotation in degrees within the interval [0, 360].
 
-**Example** When the script-owner Object is rotated, log which player was responsible and what rotation was performed.
-
 ```Lua
+-- Example usage
+-- When the script-owner Object is rotated, log which Player was responsible and which rotation was performed.
 function onRotate(spin, flip, player_color, old_spin, old_flip)
- if spin ~= old_spin then
-  log(player_color .. " spun " .. tostring(self) .. " from " .. old_spin .. " degrees to " .. spin .. " degrees")
- end
+  if spin ~= old_spin then
+    log(player_color .. " spun " .. tostring(self) .. " from " .. old_spin .. " degrees to " .. spin .. " degrees")
+  end
 
- if flip ~= old_flip then
-  log(player_color .. " flipped " .. tostring(self) .. " from " .. old_flip .. " degrees to " .. flip .. " degrees")
- end
+  if flip ~= old_flip then
+    log(player_color .. " flipped " .. tostring(self) .. " from " .. old_flip .. " degrees to " .. flip .. " degrees")
+  end
 end
 ```
 
@@ -1397,9 +1413,9 @@ Called when the script-owner Object spawned as a result of an Object state chang
 
 * `string` **old_state_guid**: The GUID of previous state/Object.
 
-**Example** log the current and previous Object state GUIDs.
-
 ```Lua
+-- Example usage
+-- log the current Object's GUID and previous state's GUID.
 function onStateChange(old_state_guid)
   log("New state GUID: " .. self.guid)
   log("Previous state GUID: " .. old_state_guid)
@@ -1418,9 +1434,9 @@ Called when another object attempts to enter the script-owner Object (container)
 
 * `Object` **object**: The object that has tried to enter the script-owner Object.
 
-**Example** log the name of the object entering the script-owner container.
-
 ```Lua
+-- Example usage
+-- log the name of the Object entering the script-owner container.
 function tryObjectEnter(object)
   log(object.getName())
   return true -- Allows the object to enter.
@@ -1439,9 +1455,9 @@ Called when a player attempts to randomize the script-owner Object.
 
 * `string` **player_color**: Player Color of the player that is attempting the randomization.
 
-**Example** Only allow the blue player to randomize the script-owner Object.
-
 ```Lua
+-- Example usage
+-- Only allow the blue player to randomize the script-owner Object.
 function tryRandomize(player_color)
   return player_color == "Blue"
 end
