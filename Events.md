@@ -66,14 +66,14 @@ Called when a user sends an in-game chat message.
 * `string` **message**: The message the player sent via the Game chat window.
 * `Player` **sender**: The Player sending the chat message.
 
-> return `false` to prevent the message appearing in the Game chat window.
+> `return false` to prevent the message appearing in the Game chat window.
 
 **Example** Prevent the blue player from sending messages to other player's. Instead log the message to the host. Permit chat from all other players:
 ```Lua
 function onChat(message, sender)
   if sender.color == "Blue" then
     log("Blue said: " .. message)
-    return `false`
+    return false
   end
 
   return true
@@ -654,7 +654,7 @@ end
 
 Called when a player attempts to perform an action.
 
-Return `false` to prevent the action's default behavior.
+> `return false` to prevent the action's default behavior.
 
 **onPlayerAction(player, action, targets)**
 
@@ -712,7 +712,7 @@ function onPlayerAction(player, action, targets)
       end
     end
 
-    return `false`
+    return false
   end
 
   return true
@@ -989,7 +989,7 @@ end
 
 Called when an object attempts to enter a container.
 
-Return `false` to prevent the object entering.
+> `return false` to prevent the object entering.
 
 **tryObjectEnterContainer(container, object)**
 
@@ -1011,7 +1011,7 @@ end
 
 Called when a player attempts to randomize an Object.
 
-Return `false` to prevent the Object being randomized.
+> `return false` to prevent the Object being randomized.
 
 **tryObjectRandomize(object, player_color)**
 
@@ -1032,7 +1032,7 @@ end
 
 Called when a player attempts to rotate an object.
 
-Return `false` to prevent the object being rotated.
+> `return false` to prevent the object being rotated.
 
 **tryObjectRotate(object, spin, flip, player_color, old_spin, old_flip)**
 
@@ -1412,7 +1412,7 @@ end
 
 Called when another object attempts to enter the script-owner Object (container).
 
-Return `false` to prevent the object entering.
+> `return false` to prevent the object entering.
 
 **tryObjectEnter(object)**
 
@@ -1433,7 +1433,7 @@ end
 
 Called when a player attempts to randomize the script-owner Object.
 
-Return `false` to prevent the randomization taking place.
+> `return false` to prevent the randomization taking place.
 
 **tryRandomize(player_color)**
 
@@ -1453,7 +1453,7 @@ end
 
 Called when a player attempts to rotate the script-owner Object.
 
-Return `false` to prevent the rotation taking place.
+> `return false` to prevent the rotation taking place.
 
 **tryRotate(spin, flip, player_color, old_spin, old_flip)**
 
