@@ -76,7 +76,7 @@ function onChat(message, sender)
     return `false`
   end
 
-  return `true`
+  return true
 end
 ```
 
@@ -395,7 +395,7 @@ onObjectLeaveContainer(container, object)
 
 ```Lua
 function onObjectLeaveContainer(object_container, object_left)
-  return("Object " .. logString(object_left) .. " left container " .. logString(object_container))
+  log("Object " .. logString(object_left) .. " left container " .. logString(object_container))
 end
 ```
 
@@ -414,7 +414,7 @@ Called when an object leaves a zone.
 
 ```Lua
 function onObjectLeaveZone(zone, object)
-  return("Object " .. logString(object) .. " left zone " .. logString(zone))
+  log("Object " .. logString(object) .. " left zone " .. logString(zone))
 end
 ```
 
@@ -430,7 +430,7 @@ Called whenever the looping effect of an AssetBundle is activated.
 
 ```Lua
 function onObjectLoopingEffect(object, index)
-  return("Loop " .. index .. " activated.")
+  log("Loop " .. index .. " activated.")
 end
 ```
 
@@ -465,7 +465,7 @@ end
 function onObjectNumberTyped(object, player_color, number_typed)
   if object.type == 'Deck' and number_typed > 2 then
     printToColor("You can only draw a maximum of 2 cards.", player_color)
-    return `true`
+    return true
   end
 end
 ```
@@ -564,11 +564,11 @@ Called when a player rotates an object.
 ```Lua
 function onObjectRotate(object, spin, flip, player_color, old_spin, old_flip)
  if spin ~= old_spin then
-  return(player_color .. " spun " .. logString(object) .. " from " .. old_spin .. " degrees to " .. spin .. " degrees")
+  log(player_color .. " spun " .. logString(object) .. " from " .. old_spin .. " degrees to " .. spin .. " degrees")
  end
 
  if flip ~= old_flip then
-  return(player_color .. " flipped " .. logString(object) .. " from " .. old_flip .. " degrees to " .. flip .. " degrees")
+  log(player_color .. " flipped " .. logString(object) .. " from " .. old_flip .. " degrees to " .. flip .. " degrees")
  end
 end
 ```
@@ -607,7 +607,7 @@ Called when an object is spawned/created.
 
 ```Lua
 function onObjectSpawn(object)
-  return(object)
+  log(object)
 end
 ```
 
@@ -626,8 +626,8 @@ Called after an object changes state.
 
 ```Lua
 function onObjectStateChange(object, old_state_guid)
-  return("New state GUID: " .. object.guid)
-  return("Previous state GUID: " .. old_state_guid)
+  log("New state GUID: " .. object.guid)
+  log("Previous state GUID: " .. old_state_guid)
 end
 ```
 
@@ -644,7 +644,7 @@ Called whenever the trigger effect of an AssetBundle is activated.
 
 ```Lua
 function onObjectTriggerEffect(object, index)
-  return("Loop " .. index .. " activated.")
+  log("Loop " .. index .. " activated.")
 end
 ```
 
@@ -697,7 +697,7 @@ function onPlayerAction(player, action, targets)
     return #targets <= 2
   end
 
-  return `true`
+  return true
 end
 ```
 
@@ -715,7 +715,7 @@ function onPlayerAction(player, action, targets)
     return `false`
   end
 
-  return `true`
+  return true
 end
 ```
 
@@ -731,7 +731,7 @@ Called when a player changes color or selects it for the first time. It also ret
 
 ```Lua
 function onPlayerChangeColor(color)
-  return(color)
+  log(color)
 end
 ```
 
@@ -754,8 +754,8 @@ Called when a player changes team.
 
 ```Lua
 function onPlayerChangeTeam(player_color, team)
-  return(player_color)
-  return(team)
+  log(player_color)
+  log(team)
 end
 ```
 
@@ -772,8 +772,8 @@ Called when a player starts or stops typing.
 
 ```Lua
 function onPlayerChatTyping(player, typing)
-  return(player)
-  return(typing)
+  log(player)
+  log(typing)
 end
 ```
 
@@ -814,9 +814,9 @@ Called when a player pings a location.
 ```Lua
 function onPlayerPing(player, position, object)
   if object then
-    return(player.color .. " pinged " .. object.getName() .. " at " .. position:string())
+    log(player.color .. " pinged " .. object.getName() .. " at " .. position:string())
   else
-    return(player.color .. " pinged " .. position:string())
+    log(player.color .. " pinged " .. position:string())
   end
 end
 ```
@@ -837,9 +837,9 @@ Called at the start of a player's turn. Turns must be enabled.
 ```Lua
 function onPlayerTurn(player, previous_player)
   if previous_player == nil then
-    return(player.color .. " is going first. It's now their turn.")
+    log(player.color .. " is going first. It's now their turn.")
   else
-    return(previous_player.color .. "'s turn is over. It's now " .. player.color .. "'s turn.")
+    log(previous_player.color .. "'s turn is over. It's now " .. player.color .. "'s turn.")
   end
 end
 ```
@@ -908,7 +908,7 @@ Called when a scripting button (numpad by default) is pressed. The index range t
 
 ```Lua
 function onScriptingButtonDown(index, color)
-  return(index)
+  log(index)
 end
 ```
 
@@ -925,7 +925,7 @@ onScriptingButtonUp(index, player_color)
 
 ```Lua
 function onScriptingButtonUp(index, color)
-  return(index)
+  log(index)
 end
 ```
 
@@ -946,7 +946,7 @@ local frame_count = 0
 function onFixedUpdate()
   frame_count = frame_count + 1
   if frame_count >= 180 then
-    return("180 frames passed.")
+    log("180 frames passed.")
     frame_count = 0
   end
 end
@@ -1000,8 +1000,8 @@ Return `false` to prevent the object entering.
 
 ```Lua
 function tryObjectEnterContainer(container, object)
-  return(object.getName()) -- log entering object's name
-  return `true` -- Allows object to enter.
+  log(object.getName()) -- log entering object's name
+  return true -- Allows object to enter.
 end
 ```
 
@@ -1068,7 +1068,7 @@ Called when an Object starts colliding with the script-owner Object.
 ```Lua
 -- Example Usage
 function onCollisionEnter(info)
-  return(tostring(info.collision_object) .. " collided with " .. tostring(self))
+  log(tostring(info.collision_object) .. " collided with " .. tostring(self))
 end
 ```
 
@@ -1099,7 +1099,7 @@ Called when an Object stops colliding with the script-owner Object.
 ```Lua
 -- Example Usage
 function onCollisionExit(info)
-  return(tostring(info.collision_object) .. " stopped colliding with " .. tostring(self))
+  log(tostring(info.collision_object) .. " stopped colliding with " .. tostring(self))
 end
 ```
 
@@ -1133,7 +1133,7 @@ onCollisionStay(collision_info)
 ```Lua
 -- Example Usage
 function onCollisionStay(info)
-  return(tostring(info.collision_object) .. " still colliding with " .. tostring(self))
+  log(tostring(info.collision_object) .. " still colliding with " .. tostring(self))
 end
 ```
 
@@ -1162,7 +1162,7 @@ This event fires immediately after onObjectDestroy().
 
 ```Lua
 function onDestroy()
-  return("This object was destroyed!")
+  log("This object was destroyed!")
 end
 ```
 
@@ -1178,7 +1178,7 @@ Called when the script-owner Object is dropped.
 
 ```Lua
 function onDrop(color)
-  return(color)
+  log(color)
 end
 ```
 
@@ -1197,7 +1197,7 @@ Called when a player flicks the script-owner Object.
 
 ```Lua
 function onFlick(player_color, impulse)
-  return(player_color .. " flicked with impulse " .. impulse:magnitude())
+  log(player_color .. " flicked with impulse " .. impulse:magnitude())
 end
 ```
 
@@ -1237,7 +1237,7 @@ Called when a player moves their pointer (cursor) over the script-owner Object.
 
 ```Lua
 function onHover(player_color)
-  return(player_color)
+  log(player_color)
 end
 ```
 
@@ -1258,7 +1258,7 @@ If you wish to prevent the default behavior (e.g. drawing a card, if the script-
 
 ```Lua
 function onNumberTyped(player_color, number)
-  return(player_color .. " typed " .. number)
+  log(player_color .. " typed " .. number)
 end
 
 **Example** Prevent players drawing more than 2 cards at a time (from the script-owner Object):
@@ -1266,8 +1266,8 @@ end
 ```Lua
 function onNumberTyped(player_color, number)
  if self.type == 'Deck' and number > 2 then
-  return("Sorry. You can only draw a maximum of 2 cards.")
-  return `true`
+  log("Sorry. You can only draw a maximum of 2 cards.")
+  return true
  end
 end
 ```
@@ -1282,7 +1282,7 @@ Called when the script-owner Custom PDF's page is changed.
 
 ```Lua
 function onPageChange()
-  return(self.getName() .. " changed page to " .. self.Book.getPage())
+  log(self.getName() .. " changed page to " .. self.Book.getPage())
 end
 ```
 
@@ -1300,7 +1300,7 @@ Called when a player peeks at the script-owner Object.
 
 ```Lua
 function onPeek(player_color)
-  return(player_color .. " peeked.")
+  log(player_color .. " peeked.")
 end
 ```
 
@@ -1316,7 +1316,7 @@ Called when a player picks up the script-owner Object.
 
 ```Lua
 function onPickUp(color)
-  return(color)
+  log(color)
 end
 ```
 
@@ -1332,7 +1332,7 @@ Called when the script-owner Object is randomized. Like when shuffling a deck or
 
 ```Lua
 function onRandomize(color)
-  return(self.getName() .. " was randomized by " .. color)
+  log(self.getName() .. " was randomized by " .. color)
 end
 ```
 
@@ -1358,11 +1358,11 @@ Called when a player rotates script-owner Object.
 ```Lua
 function onRotate(spin, flip, player_color, old_spin, old_flip)
  if spin ~= old_spin then
-  return(player_color .. " spun " .. tostring(self) .. " from " .. old_spin .. " degrees to " .. spin .. " degrees")
+  log(player_color .. " spun " .. tostring(self) .. " from " .. old_spin .. " degrees to " .. spin .. " degrees")
  end
 
  if flip ~= old_flip then
-  return(player_color .. " flipped " .. tostring(self) .. " from " .. old_flip .. " degrees to " .. flip .. " degrees")
+  log(player_color .. " flipped " .. tostring(self) .. " from " .. old_flip .. " degrees to " .. flip .. " degrees")
  end
 end
 ```
@@ -1401,8 +1401,8 @@ Called when the script-owner Object spawned as a result of an Object state chang
 
 ```Lua
 function onStateChange(old_state_guid)
-  return("New state GUID: " .. self.guid)
-  return("Previous state GUID: " .. old_state_guid)
+  log("New state GUID: " .. self.guid)
+  log("Previous state GUID: " .. old_state_guid)
 end
 ```
 
@@ -1422,8 +1422,8 @@ Return `false` to prevent the object entering.
 
 ```Lua
 function tryObjectEnter(object)
-  return(object.getName())
-  return `true` -- Allows the object to enter.
+  log(object.getName())
+  return true -- Allows the object to enter.
 end
 ```
 
