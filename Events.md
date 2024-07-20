@@ -73,10 +73,10 @@ Called when a user sends an in-game chat message.
 function onChat(message, sender)
   if sender.color == "Blue" then
     log("Blue said: " .. message)
-    return false
+    return `false`
   end
 
-  return true
+  return `true`
 end
 ```
 
@@ -465,7 +465,7 @@ end
 function onObjectNumberTyped(object, player_color, number_typed)
   if object.type == 'Deck' and number_typed > 2 then
     printToColor("You can only draw a maximum of 2 cards.", player_color)
-    return true
+    return `true`
   end
 end
 ```
@@ -654,13 +654,13 @@ end
 
 Called when a player attempts to perform an action.
 
-Return false to prevent the action's default behavior.
+Return `false` to prevent the action's default behavior.
 
 **onPlayerAction(player, action, targets)**
 
- **player**: Player that is attempting the action.
- **action**: Action that is being attempted.
- **targets**: List of objects which are the target of the action being attempted.
+* `Player` **player**: Player that is attempting the action.
+* `number` **action**: Action that is being attempted.
+* `table` **targets**: List of objects which are the target of the action being attempted.
 
 
 ***
@@ -697,7 +697,7 @@ function onPlayerAction(player, action, targets)
     return #targets <= 2
   end
 
-  return true
+  return `true`
 end
 ```
 
@@ -712,10 +712,10 @@ function onPlayerAction(player, action, targets)
       end
     end
 
-    return false
+    return `false`
   end
 
-  return true
+  return `true`
 end
 ```
 
@@ -990,7 +990,7 @@ end
 
 Called when an object attempts to enter a container.
 
-Return false to prevent the object entering.
+Return `false` to prevent the object entering.
 
 **tryObjectEnterContainer(container, object)**
 
@@ -1002,7 +1002,7 @@ Return false to prevent the object entering.
 ```Lua
 function tryObjectEnterContainer(container, object)
   return(object.getName()) -- log entering object's name
-  return true -- Allows object to enter.
+  return `true` -- Allows object to enter.
 end
 ```
 
@@ -1012,7 +1012,7 @@ end
 
 Called when a player attempts to randomize an Object.
 
-Return false to prevent the Object being randomized.
+Return `false` to prevent the Object being randomized.
 
 **tryObjectRandomize(object, player_color)**
 
@@ -1033,7 +1033,7 @@ end
 
 Called when a player attempts to rotate an object.
 
-Return false to prevent the object being rotated.
+Return `false` to prevent the object being rotated.
 
 **tryObjectRotate(object, spin, flip, player_color, old_spin, old_flip)**
 
@@ -1248,7 +1248,7 @@ end
 
 Called when a player types a number whilst hovering over the script-owner Object.
 
-If you wish to prevent the default behavior (e.g. drawing a card, if the script-owner Object is a deck) then you may return true to indicate you've handled the event yourself.
+If you wish to prevent the default behavior (e.g. drawing a card, if the script-owner Object is a deck) then you may return `true` to indicate you've handled the event yourself.
 
 **onNumberTyped(player_color, number)**
 
@@ -1268,7 +1268,7 @@ end
 function onNumberTyped(player_color, number)
  if self.type == 'Deck' and number > 2 then
   return("Sorry. You can only draw a maximum of 2 cards.")
-  return true
+  return `true`
  end
 end
 ```
@@ -1414,7 +1414,7 @@ end
 
 Called when another object attempts to enter the script-owner Object (container).
 
-Return false to prevent the object entering.
+Return `false` to prevent the object entering.
 
 **tryObjectEnter(object)**
 
@@ -1425,7 +1425,7 @@ Return false to prevent the object entering.
 ```Lua
 function tryObjectEnter(object)
   return(object.getName())
-  return true -- Allows the object to enter.
+  return `true` -- Allows the object to enter.
 end
 ```
 
@@ -1435,7 +1435,7 @@ end
 
 Called when a player attempts to randomize the script-owner Object.
 
-Return false to prevent the randomization taking place.
+Return `false` to prevent the randomization taking place.
 
 **tryRandomize(player_color)**
 
@@ -1455,7 +1455,7 @@ end
 
 Called when a player attempts to rotate the script-owner Object.
 
-Return false to prevent the rotation taking place.
+Return `false` to prevent the rotation taking place.
 
 **tryRotate(spin, flip, player_color, old_spin, old_flip)**
 
