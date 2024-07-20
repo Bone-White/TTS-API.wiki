@@ -26,7 +26,7 @@ _Typically_, if there are multiple event handlers for the one event i.e. in an O
 **Info**
 > Some event handlers permit you to return a value in order to trigger an optional side effect. For example, returning false from a "try" event handler will prevent whatever action is being tried. If you return a value that triggers an optional side effect, then subsequent event handlers (for the same event occurrence) will not be executed.
 
-> Should multiple scripts use the same event, it is suspected that these events are called in object load order, starting with Global.
+> Should multiple scripts use the same event, it is suspected that these events are called in Object load order, starting with Global.
 
 # Universal Event Handlers
 
@@ -137,8 +137,8 @@ This will be called when a saved game finishes loading or when the script-owner 
 
 ```Lua
 -- Example usage
--- Decodes a JSON representation of a game state, consisting of nested tables, strings, numbers and object GUIDs. Then obtains an Object from the saved GUID.
-local some_object -- We'll store an object reference to use later.
+-- Decodes a JSON representation of a game state, consisting of nested tables, strings, numbers and Object GUIDs. Then obtains an Object from the saved GUID.
+local some_object -- We'll store an Object reference to use later.
 function onLoad(script_state)
   -- JSON decode our saved state
   local state = JSON.decode(script_state)
@@ -167,7 +167,7 @@ Called when an Object starts colliding with a collision registered Object.
 
 **onObjectCollisionEnter(registered_object, collision_info)**
 
-* `Object` **registered_object**: The object registered to receive collision events.
+* `Object` **registered_object**: The Object registered to receive collision events.
 * `table` **collision_info**: A table containing data about the collision:
   * `Object` **collision_object**: Object coming into contact with `registered_object`.
   * `table` **contact_points**: Table/array full of contact points, where each 3D point is represented by a (number indexed) table, not a Vector.
@@ -199,11 +199,11 @@ Called when an Object stops colliding with a collision registered Object.
 
 **onObjectCollisionExit(registered_object, collision_info)**
 
-* `Object` **registered_object**: The object registered to receive collision events.
+* `Object` **registered_object**: The Object registered to receive collision events.
 * `table` **collision_info**: A table containing data about the collision.
   * `Object` **collision_object**: Object leaving contact with `registered_object`.
   * `table` **contact_points**: Table/array full of contact points, where each 3D point is represented by a (number indexed) table, not a Vector.
-  * `table` **relative_velocity**: Table (number indexed) representation of a 3D vector (but not a Vector) indicating the velocity of the object that has moved out of contact.
+  * `table` **relative_velocity**: Table (number indexed) representation of a 3D vector (but not a Vector) indicating the velocity of the Object that has moved out of contact.
 
 ```Lua
 -- Example Usage
@@ -234,7 +234,7 @@ Called every frame that an Object is colliding with a collision registered Objec
 
 **onObjectCollisionStay(registered_object, collision_info)**
 
-* `Object` **registered_object**: The object registered to receive collision events.
+* `Object` **registered_object**: The Object registered to receive collision events.
 * `table` **collision_info**: A table containing data about the collision.
   * `Object` **collision_object**: Object coming into contact with `registered_object`.
   * `table` **contact_points**: Table/array full of contact points, where each 3D point is represented by a (number indexed) table, not a Vector.
@@ -262,7 +262,7 @@ end
 ***
 ## onObjectDestroy(...)
 
-Called whenever an object is about to be destroyed.
+Called the frame after an Object is queued for destruction.
 
 The Object reference (object) is valid in this callback, but won't be valid next frame (as the Object will be destroyed by then).
 
@@ -270,7 +270,7 @@ This event fires immediately before the Object’s onDestroy().
 
 **onObjectDestroy(object)**
 
-* `Object` **object**: The object that is about to be destroyed.
+* `Object` **object**: The Object that is about to be destroyed.
 
 ```Lua
 -- Example usage
@@ -284,7 +284,7 @@ end
 ***
 ## onObjectDrop(...)
 
-Called when an object is dropped by a Player.
+Called when an Object is dropped by a Player.
 
 **onObjectDrop(player_color, object)**
 
@@ -303,7 +303,7 @@ end
 ***
 ## onObjectEnterContainer(...)
 
-Called after an object enters a container.
+Called after an Object enters a container.
 
 **onObjectEnterContainer(container, object)**
 
@@ -311,8 +311,8 @@ Called after an object enters a container.
 * `Object` **object**: Object that entered the container.
 
 ```Lua
--- Example usage
--- After an object enters a container, log a message showing which Objects interacted:
+-- Example usage 
+-- After an Object enters a container, log a message showing which Objects interacted:
 function onObjectEnterContainer(container, object)
   log("Object " .. tostring(object).. " entered container " .. tostring(container))
 end
@@ -322,7 +322,7 @@ end
 ***
 ## onObjectEnterZone(...)
 
-Called after an object enters a zone.
+Called after an Object enters a zone.
 
 _Important_
 
@@ -335,7 +335,7 @@ _Important_
 
 ```Lua
 -- Example usage
--- After an object enters a zone, log a message showing which objects interacted:
+-- After an Object enters a zone, log a message showing which objects interacted:
 function onObjectEnterZone(zone, object)
   log("Object " .. tostring(object) .. " entered Zone " .. tostring(zone))
 end
@@ -345,17 +345,17 @@ end
 ***
 ## onObjectFlick(...)
 
-Called whenever a Player flicks flicks an object.
+Called whenever a Player flicks flicks an Object.
 
 **onObjectFlick(object, player_color, impulse)**
 
-* `Object` **object**: The object that was flicked.
-* `string` **player_color**: Player Color of the Player who flicked an object.
-* `Vector` **impulse_vector**: The impulse applied to the object.
+* `Object` **object**: The Object that was flicked.
+* `string` **player_color**: Player Color of the Player who flicked an Object.
+* `Vector` **impulse_vector**: The impulse applied to the Object.
 
 ```Lua
 -- Example usage
--- log the Player Color, type of the flicked object, and magnitude of the flick
+-- log the Player Color, type of the flicked Object, and magnitude of the flick
 function onObjectFlick(object, player_color, impulse_vector)
   log(player_color .. " flicked a " .. object.type .. " with impulse " .. impulse_vector:magnitude())
 end
@@ -365,22 +365,22 @@ end
 ***
 ## onObjectHover(...)
 
-Called after the object being hovered over by a Player's pointer (cursor) changes.
+Called after the Object being hovered over by a Player's pointer (cursor) changes.
 
 **Tip**
 > Objects which have no collider, or Objects whose `.interactable == false` are not ignored for this Event.
 
 **onObjectHover(player_color, object)**
 
-* `string` **player_color**: Player Color of the Player who moved their pointer over an object.
-* `Object` **object**: Object the Player's pointer is hovering over, or `nil` when a Player moves their pointer such that it is no longer hovering over an object.
+* `string` **player_color**: Player Color of the Player who moved their pointer over an Object.
+* `Object` **object**: Object the Player's pointer is hovering over, or `nil` when a Player moves their pointer such that it is no longer hovering over an Object.
 
 **Example** 
 
 ```Lua
 -- Example usage
--- Each time a Player hovers over an object, log their Player Color and the Object being hovered over
--- If a Player moves their cursor such that they're no longer hovering over an object, log "Nothing" instead of the Object
+-- Each time a Player hovers over an Object, log their Player Color and the Object being hovered over
+-- If a Player moves their cursor such that they're no longer hovering over an Object, log "Nothing" instead of the Object
 function onObjectHover(player_color, object)
   if object == nil then
     log(player_color .. " hovered over Nothing")
@@ -394,10 +394,10 @@ end
 ***
 ## onObjectLeaveContainer(...)
 
-Called after an object leaves a container.
+Called after an Object leaves a container.
 
 onObjectLeaveContainer(container, object)
-* `Object` object_container: Container the object left.
+* `Object` object_container: Container the Object left.
 * `Object` object_left: Object that left the container.
 
 **Example** 
@@ -414,12 +414,12 @@ end
 ***
 ## onObjectLeaveZone(...)
 
-Called after an object leaves a zone.
+Called after an Object leaves a zone.
 
 **onObjectLeaveZone(zone, object)**
 
 * `Object` **zone**: Zone that was left.
-* `Object` **object**: The object that left.
+* `Object` **object**: The Object that left.
 
 ```Lua
 -- Example usage
@@ -450,13 +450,13 @@ end
 ***
 ## onObjectNumberTyped(...)
 
-Called after a Player types a number whilst hovering over an object, but before any default behaviour would be caused by this interaction (e.g. drawing cards from a deck)
+Called after a Player types a number whilst hovering over an Object, but before any default behaviour would be caused by this interaction (e.g. drawing cards from a deck)
 
 > `return true` to prevent the default behaviour.
 
 **onObjectNumberTyped(object, player_color, number)**
 
-* `Object` **object**: The object the Player was hovering over whilst typing a number.
+* `Object` **object**: The Object the Player was hovering over whilst typing a number.
 * `string` **player_color**: Player Color of the Player that typed the number.
 * `number` **number_typed**: The number typed.
 
@@ -486,7 +486,7 @@ end
 ***
 ## onObjectPageChange(...)
 
-Called when an object's Custom PDF page is changed.
+Called when an Object's Custom PDF page is changed.
 
 **onObjectPageChange(object)**
 
@@ -560,10 +560,10 @@ end
 ***
 ## onObjectRotate(...)
 
-Called when a Player rotates an object.
+Called when a Player rotates an Object.
 
 **Warning**
-> Only called in response to explicit rotation actions performed by Players. Will not be called when physics/collisions cause an object to rotate.
+> Only called in response to explicit rotation actions performed by Players. Will not be called when physics/collisions cause an Object to rotate.
 
 **onObjectRotate(object, spin, flip, player_color, old_spin, old_flip)**
 
@@ -576,7 +576,7 @@ Called when a Player rotates an object.
 
 ```Lua
 -- Example usage
--- When an object is rotated, log which Player Color was responsible and which rotation was performed.
+-- When an Object is rotated, log which Player Color was responsible and which rotation was performed.
 function onObjectRotate(object, spin, flip, player_color, old_spin, old_flip)
  if spin ~= old_spin then
   log(player_color .. " spun " .. logString(object) .. " from " .. old_spin .. " degrees to " .. spin .. " degrees")
@@ -630,7 +630,7 @@ end
 ***
 ## onObjectStateChange(...)
 
-Called after an object changes state.
+Called after an Object changes state.
 
 **onObjectStateChange(object, old_state_guid)**
 
@@ -654,7 +654,7 @@ Called whenever the trigger effect of an AssetBundle is activated.
 
 **onObjectTriggerEffect(object, index)**
 
-* `Object` **object**: AssetBundle object which had its trigger activated.
+* `Object` **object**: AssetBundle Object which had its trigger activated.
 * `number` **index**: Index number for the trigger activated.
 
 ```Lua
@@ -753,7 +753,7 @@ end
 ***
 ## onPlayerChangeTeam(...)
 
-Called when a Player changes team.
+Called when a Player changes Team.
 
 **onPlayerChangeTeam(player_color, team)**
 
@@ -777,12 +777,12 @@ end
 ***
 ## onPlayerChatTyping(...)
 
-Called when a Player starts or stops typing.
+Called when a Player starts or stops typing in the Game chat window.
 
 **onPlayerChatTyping(player, typing)**
 
 * `Player` **player**: The Player who started or stopped typing.
-* `bool` **typing**: True if they just started typing, False if they just stopped.
+* `bool` **typing**: `true` if they just started typing, `false` if they just stopped.
 
 ```Lua
 function onPlayerChatTyping(player, typing)
@@ -821,7 +821,7 @@ Called when a Player pings a location.
 
 * `Player` **player**: Player who performed the ping.
 * `Vector` **position**: The location that was pinged.
-* `Object` **object**: If the Player pinged on top of an object, that object.
+* `Object` **object**: If the Player pinged on top of an Object, that Object. Otherwise, `nil`
 
 ```Lua
 -- Example usage
@@ -877,7 +877,7 @@ This event is called whenever the user manually saves game, when an auto-save is
 In addition to saves and rewind checkpoints, this event handler will also be called on an Object that requires its state be saved mid-game e.g. when the script-owner Object enters a container.
 
 **Tip**
-> JSON.encode(...) has limitations with regards to what data it can encode. It cannot encode references to Objects. If you wish to encode a reference to an object, encode the Object's GUID and in onLoad(...) obtain a new Object reference via getObjectFromGUID(...).
+> JSON.encode(...) has limitations with regards to what data it can encode. It cannot encode references to Objects. If you wish to encode a reference to an Object, encode the Object's GUID and in onLoad(...) obtain a new Object reference via getObjectFromGUID(...).
 
 **Warning**
 > Pressing "Save & Play" (in either the in-game Scripting Editor or Atom) does not trigger the save event.
@@ -886,7 +886,7 @@ In this context "Save" is referring to saving your script only. Save & Play will
 
 ```Lua
 -- Example usage
--- Returns a JSON encoding of a game state consisting of nested tables, strings, numbers and object references (encoded as GUIDs)
+-- Returns a JSON encoding of a game state consisting of nested tables, strings, numbers and Object references (encoded as GUIDs)
 -- In this example, some_object is an Object
 function onSave()
   local state = {
@@ -1001,9 +1001,9 @@ end
 ***
 ## tryObjectEnterContainer(...)
 
-Called when an object attempts to enter a container.
+Called when an Object attempts to enter a container.
 
-> `return false` to prevent the object entering.
+> `return false` to prevent the Object from entering.
 
 **tryObjectEnterContainer(container, object)**
 
@@ -1012,7 +1012,7 @@ Called when an object attempts to enter a container.
 
 ```Lua
 function tryObjectEnterContainer(container, object)
-  log(object.getName()) -- log entering object's name
+  log(object.getName()) -- log entering Object's name
   return true -- Allows object to enter.
 end
 ```
@@ -1042,18 +1042,18 @@ end
 ***
 ## tryObjectRotate(...)
 
-Called when a Player attempts to rotate an object.
+Called when a Player attempts to rotate an Object.
 
-> `return false` to prevent the object being rotated.
+> `return false` to prevent the Object being rotated.
 
 **tryObjectRotate(object, spin, flip, player_color, old_spin, old_flip)**
 
-* `Object` **object**: The object the Player is trying to rotate.
-* `number` **spin**: The object's target spin (around Y-axis) rotation in degrees within the interval [0, 360].
-* `number` **flip**: The object's target flip rotation in degrees within the interval [0, 360].
+* `Object` **object**: The Object the Player is trying to rotate.
+* `number` **spin**: The Object's target spin (around Y-axis) rotation in degrees within the interval [0, 360].
+* `number` **flip**: The Object's target flip rotation in degrees within the interval [0, 360].
 * `string` **player_color**: Player Color of the Player that is attempting the rotation.
-* `number` **old_spin**: The object's current spin (around Y-axis) rotation in degrees within the interval [0, 360].
-* `number` **old_flip**: The object's current flip rotation in degrees within the interval [0, 360].
+* `number` **old_spin**: The Object's current spin (around Y-axis) rotation in degrees within the interval [0, 360].
+* `number` **old_flip**: The Object's current flip rotation in degrees within the interval [0, 360].
 
 ```Lua
 -- Example usage
@@ -1106,7 +1106,7 @@ Called when an Object stops colliding with the script-owner Object.
 * `table` **collision_info: A table containing data about the collision.
   * `Object` **collision_object**: Object leaving contact with the script-owner Object.
   * `table` **contact_points**: Table/array full of contact points, where each 3D point is represented by a (number indexed) table, not a Vector.
-  * `table` **relative_velocity**: Table (number indexed) representation of a 3D vector (but not a Vector) indicating the velocity of the object that has moved out of contact.
+  * `table` **relative_velocity**: Table (number indexed) representation of a 3D vector (but not a Vector) indicating the velocity of the Object that has moved out of contact.
 
 ```Lua
 -- Example Usage
@@ -1425,13 +1425,13 @@ end
 ***
 ## tryObjectEnter(...)
 
-Called when another object attempts to enter the script-owner Object (container).
+Called when another Object attempts to enter the script-owner Object (container).
 
 > `return false` to prevent the Object from entering.
 
 **tryObjectEnter(object)**
 
-* `Object` **object**: The object that has tried to enter the script-owner Object.
+* `Object` **object**: The Object that has tried to enter the script-owner Object.
 
 ```Lua
 -- Example usage
