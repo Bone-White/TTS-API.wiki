@@ -102,7 +102,7 @@ printToAll("Test", "Green")
 
 ## Vector
 
-A Vector is a type of `table` with x, y, and z keys that is used to define a position, rotation or direction.
+A [Vector](Vector) is a type of `table` with x, y, and z keys that is used to define a position, rotation or direction.
 
 You can use the Vector class to manipulate vectors.
 
@@ -124,9 +124,9 @@ As an example, An Object at coordinate X=5, Y=2, Z=-1 would return this Vector:
 
 ```Lua
 {
-    ["x"] = 5,
-	["y"] = 2,
-	["z"] = -1,
+  ["x"] = 5,
+  ["y"] = 2,
+  ["z"] = -1,
 }
 ```
 
@@ -221,16 +221,16 @@ Wait.frames(function() print("Ding") end, 80)
 -- Here Wait.frames(...) is used 3 times. It waits a set number of frames and then activates a given function:
 
 function onLoad()
-    --Built-in functions with parameters can be called directly
-    --This is done by wrapping the function within `function()` and `end`
-    Wait.frames(function() print("One") end, 60)
+  --Built-in functions with parameters can be called directly
+  --This is done by wrapping the function within `function()` and `end`
+  Wait.frames(function() print("One") end, 60)
 
-    --You can also call custom functions you have made yourself
-    --Pass them any parameters you wish
-    Wait.frames(function() sayTwo("Two") end, 120)
+  --You can also call custom functions you have made yourself
+  --Pass them any parameters you wish
+  Wait.frames(function() sayTwo("Two") end, 120)
 
-    --If you aren't passing any parameters to the function, you can shorten it
-    Wait.frames(sayThree, 180)
+  --If you aren't passing any parameters to the function, you can shorten it
+  Wait.frames(sayThree, 180)
 end
 
 --Has its parameter passed to it
