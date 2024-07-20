@@ -63,12 +63,13 @@ end
 
 Called when a user sends an in-game chat message.
 
+> `return false` to prevent the message appearing in the Game chat window.
+
 **onChat(message, sender)**
 
 * `string` **message**: The message the player sent via the Game chat window.
 * `Player` **sender**: The Player sending the chat message.
 
-> `return false` to prevent the message appearing in the Game chat window.
 
 ```Lua
 -- Example usage
@@ -453,17 +454,16 @@ end
 
 Called after a player types a number whilst hovering over an object, but before any default behaviour would be caused by this interaction (e.g. drawing cards from a deck)
 
+> `return true` to prevent the default behaviour.
+
 **onObjectNumberTyped(object, player_color, number)**
 
 * `Object` **object**: The object the player was hovering over whilst typing a number.
 * `string` **player_color**: Player Color of the player that typed the number.
 * `number` **number_typed**: The number typed.
 
-> `return true` to prevent the default behaviour.
-
 **Tip**
 > This Event only triggers for objects that have default behaviour when hovering and typing a number (typically containers). You can make this event called by other objects by setting their `.max_typed_number` to a value greater than 0.
-
 
 ```Lua
 -- Example usage
@@ -1428,7 +1428,7 @@ end
 
 Called when another object attempts to enter the script-owner Object (container).
 
-> `return false` to prevent the object entering.
+> `return false` to prevent the Object from entering.
 
 **tryObjectEnter(object)**
 
@@ -1479,9 +1479,9 @@ Called when a player attempts to rotate the script-owner Object.
 * `number` **old_spin**: The script-owner Object's current spin (around Y-axis) rotation in degrees within the interval [0, 360].
 * `number` **old_flip**: The script-owner Object's current flip rotation in degrees within the interval [0, 360].
 
-**Example** Only allow the blue player to rotate the script-owner Object.
-
 ```Lua
+-- Example usage
+-- Only allow the Blue Player to rotate the script-owner Object.
 function tryRotate(spin, flip, player_color, old_spin, old_flip)
   return player_color == "Blue"
 end
