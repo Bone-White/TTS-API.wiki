@@ -28,15 +28,13 @@ _Typically_, if there are multiple event handlers for the one event i.e. in an O
 
 > Should multiple scripts use the same event, it is suspected that these events are called in object load order, starting with Global.
 
-# Event Summary
-
-## Universal Event Handlers
+# Universal Event Handlers
 
 Universal Event Handlers may be defined in the Global script and/or Object scripts.
 
 
 ***
-### onBlindfold(...)
+## onBlindfold(...)
 
 Called when a Player puts on or takes off their blindfold.
 
@@ -59,7 +57,7 @@ end
 ```
 
 ***
-### onChat(...)
+## onChat(...)
 
 Called when a user sends an in-game chat message.
 
@@ -85,7 +83,7 @@ end
 ```
 
 ***
-### onExternalMessage(...)
+## onExternalMessage(...)
 
 Called when a custom message is received from an external process via the External Editor API.
 
@@ -102,7 +100,7 @@ end
 ```
 
 ***
-### onFixedUpdate()
+## onFixedUpdate()
 
 Called every physics tick (90 times a second). This is a frame independent onUpdate().
 
@@ -123,7 +121,7 @@ end
 ```
 
 ***
-### onLoad(...)
+## onLoad(...)
 
 **Global Script**
 
@@ -163,7 +161,7 @@ Refer to onSave(...) to see an example of how this same save state structure cou
 
 
 ***
-### onObjectCollisionEnter(...)
+## onObjectCollisionEnter(...)
 
 Called when an Object starts colliding with a collision registered Object.
 
@@ -195,7 +193,7 @@ end
 
 
 ***
-### onObjectCollisionExit(...)
+## onObjectCollisionExit(...)
 
 Called when an Object stops colliding with a collision registered Object.
 
@@ -227,7 +225,7 @@ end
 
 
 ***
-### onObjectCollisionStay(...)
+## onObjectCollisionStay(...)
 
 Called every frame that an Object is colliding with a collision registered Object.
 
@@ -262,7 +260,7 @@ end
 
 
 ***
-### onObjectDestroy(...)
+## onObjectDestroy(...)
 
 Called whenever an object is about to be destroyed.
 
@@ -284,7 +282,7 @@ end
 
 
 ***
-### onObjectDrop(...)
+## onObjectDrop(...)
 
 Called when an object is dropped by a Player.
 
@@ -303,7 +301,7 @@ end
 
 
 ***
-### onObjectEnterContainer(...)
+## onObjectEnterContainer(...)
 
 Called after an object enters a container.
 
@@ -322,7 +320,7 @@ end
 
 
 ***
-### onObjectEnterZone(...)
+## onObjectEnterZone(...)
 
 Called after an object enters a zone.
 
@@ -345,7 +343,7 @@ end
 
 
 ***
-### onObjectFlick(...)
+## onObjectFlick(...)
 
 Called whenever a Player flicks flicks an object.
 
@@ -365,7 +363,7 @@ end
 
 
 ***
-### onObjectHover(...)
+## onObjectHover(...)
 
 Called after the object being hovered over by a Player's pointer (cursor) changes.
 
@@ -394,7 +392,7 @@ end
 
 
 ***
-### onObjectLeaveContainer(...)
+## onObjectLeaveContainer(...)
 
 Called after an object leaves a container.
 
@@ -414,7 +412,7 @@ end
 
 
 ***
-### onObjectLeaveZone(...)
+## onObjectLeaveZone(...)
 
 Called after an object leaves a zone.
 
@@ -432,7 +430,7 @@ end
 ```
 
 ***
-### onObjectLoopingEffect(...)
+## onObjectLoopingEffect(...)
 
 Called whenever the looping effect of an AssetBundle is activated.
 
@@ -450,7 +448,7 @@ end
 
 
 ***
-### onObjectNumberTyped(...)
+## onObjectNumberTyped(...)
 
 Called after a Player types a number whilst hovering over an object, but before any default behaviour would be caused by this interaction (e.g. drawing cards from a deck)
 
@@ -486,7 +484,7 @@ end
 
 
 ***
-### onObjectPageChange(...)
+## onObjectPageChange(...)
 
 Called when an object's Custom PDF page is changed.
 
@@ -504,7 +502,7 @@ end
 
 
 ***
-### onObjectPeek(...)
+## onObjectPeek(...)
 
 Called when a Player peeks at an Object.
 
@@ -523,7 +521,7 @@ end
 
 
 ***
-### onObjectPickUp(...)
+## onObjectPickUp(...)
 
 Called after a Player picks up an Object.
 
@@ -542,7 +540,7 @@ end
 
 
 ***
-### onObjectRandomize(...)
+## onObjectRandomize(...)
 
 Called when an Object is randomized. This includes shuffling/shaking/rolling a deck or dice.
 
@@ -560,7 +558,7 @@ end
 ```
 
 ***
-### onObjectRotate(...)
+## onObjectRotate(...)
 
 Called when a Player rotates an object.
 
@@ -592,7 +590,7 @@ end
 
 
 ***
-### onObjectSearchEnd(...)
+## onObjectSearchEnd(...)
 
 Called when a search is finished on a container.
 
@@ -603,7 +601,7 @@ Called when a search is finished on a container.
 
 
 ***
-### onObjectSearchStart(...)
+## onObjectSearchStart(...)
 
 Called when a search is started on a container.
 
@@ -614,7 +612,7 @@ Called when a search is started on a container.
 
 
 ***
-### onObjectSpawn(...)
+## onObjectSpawn(...)
 
 Called when an object is spawned/created.
 
@@ -630,7 +628,7 @@ end
 
 
 ***
-### onObjectStateChange(...)
+## onObjectStateChange(...)
 
 Called after an object changes state.
 
@@ -650,7 +648,7 @@ end
 
 
 ***
-### onObjectTriggerEffect(...)
+## onObjectTriggerEffect(...)
 
 Called whenever the trigger effect of an AssetBundle is activated.
 
@@ -667,24 +665,24 @@ end
 
 
 ***
-### onPlayerAction(...)
+## onPlayerAction(...)
 
-Called when a Player attempts to perform an Action.
+Called when a Player attempts to perform a Player Action.
 
 > `return false` to prevent the action's default behavior.
 
 **onPlayerAction(player, action, targets)**
 
 * `Player` **player**: Player that is attempting the action.
-* `number` **action**: Action that is being attempted.
+* `number` **action**: Player Action that is being attempted.
 * `table` **targets**: List of objects which are the target of the action being attempted.
 
-**Actions**
+### Player Actions
 
 The action parameter will be provided as an equal to a Player.Action.* property e.g. Player.Action.FlipOver.
 
 Please refer to the examples below, for a demonstration of how you can check which action is being attempted.
-|Action `number`|Player.Action.*|Player is attempting to...|
+|Player Action `number`|Player.Action.*|Player is attempting to...|
 |---|---|---|
 |1|Copy|Copy (or commence cloning) the targets.|
 |2|Cut|Cut (copy and delete) the targets.|
@@ -737,7 +735,7 @@ end
 
 
 ***
-### onPlayerChangeColor(...)
+## onPlayerChangeColor(...)
 
 Called when a Player changes color or selects it for the first time. It also returns "Grey" if they disconnect.
 
@@ -753,7 +751,7 @@ end
 
 
 ***
-### onPlayerChangeTeam(...)
+## onPlayerChangeTeam(...)
 
 Called when a Player changes team.
 
@@ -777,7 +775,7 @@ end
 
 
 ***
-### onPlayerChatTyping(...)
+## onPlayerChatTyping(...)
 
 Called when a Player starts or stops typing.
 
@@ -795,7 +793,7 @@ end
 
 
 ***
-### onPlayerConnect(...)
+## onPlayerConnect(...)
 
 Called when a Player connects to a game.
 
@@ -805,7 +803,7 @@ Called when a Player connects to a game.
 
 
 ***
-### onPlayerDisconnect(...)
+## onPlayerDisconnect(...)
 
 Called when a Player disconnects from a game.
 
@@ -815,7 +813,7 @@ Called when a Player disconnects from a game.
 
 
 ***
-### onPlayerPing(...)
+## onPlayerPing(...)
 
 Called when a Player pings a location.
 
@@ -839,7 +837,7 @@ end
 
 
 ***
-### onPlayerTurn(...)
+## onPlayerTurn(...)
 
 Called at the start of a Player's turn. Turns must be enabled.
 
@@ -862,7 +860,7 @@ end
 
 
 ***
-### onSave()
+## onSave()
 
 Return a `string`.
 
@@ -914,7 +912,7 @@ Refer to onLoad(...) to see an example of this same save state structure being l
 
 
 ***
-### onScriptingButtonDown(...)
+## onScriptingButtonDown(...)
 
 Called when a scripting button (numpad by default) is pressed. The index range that is returned is 1-10.
 
@@ -931,7 +929,7 @@ end
 
 
 ***
-### onScriptingButtonUp(...)
+## onScriptingButtonUp(...)
 
 Called when a scripting button (numpad by default) is released. The index range that is returned is 1-10.
 
@@ -948,7 +946,7 @@ end
 
 
 ***
-### onUpdate()
+## onUpdate()
 
 Called every frame.
 
@@ -976,7 +974,7 @@ If you define a function using the name of a Global Event Handler in an Object s
 
 
 ***
-### onZoneGroupSort(...)
+## onZoneGroupSort(...)
 
 Called when sorting is required for a group of objects being laid out by a layout zone.
 
@@ -1001,7 +999,7 @@ end
 
 
 ***
-### tryObjectEnterContainer(...)
+## tryObjectEnterContainer(...)
 
 Called when an object attempts to enter a container.
 
@@ -1021,7 +1019,7 @@ end
 
 
 ***
-### tryObjectRandomize(...)
+## tryObjectRandomize(...)
 
 Called when a Player attempts to randomize an Object.
 
@@ -1042,7 +1040,7 @@ end
 
 
 ***
-### tryObjectRotate(...)
+## tryObjectRotate(...)
 
 Called when a Player attempts to rotate an object.
 
@@ -1068,7 +1066,7 @@ end
 ## Object Event Handler Details
 
 ***
-### onCollisionEnter(...)
+## onCollisionEnter(...)
 
 Called when an Object starts colliding with the script-owner Object.
 
@@ -1099,7 +1097,7 @@ end
 
 
 ***
-### onCollisionExit(...)
+## onCollisionExit(...)
 
 Called when an Object stops colliding with the script-owner Object.
 
@@ -1130,7 +1128,7 @@ end
 
 
 ***
-### onCollisionStay(...)
+## onCollisionStay(...)
 
 Called every frame that an Object is colliding with the script-owner Object.
 
@@ -1164,7 +1162,7 @@ end
 
 
 ***
-### onDestroy()
+## onDestroy()
 
 Called when the script-owner Object is about to be destroyed.
 
@@ -1182,7 +1180,7 @@ end
 
 
 ***
-### onDrop(...)
+## onDrop(...)
 
 Called when the script-owner Object is dropped.
 
@@ -1198,7 +1196,7 @@ end
 
 
 ***
-### onFlick(...)
+## onFlick(...)
 
 Called when a Player flicks the script-owner Object.
 
@@ -1217,7 +1215,7 @@ end
 
 
 ***
-### onGroupSort(...)
+## onGroupSort(...)
 
 Called when sorting is required for a group of objects being laid out by the script-owner layout zone.
 
@@ -1241,7 +1239,7 @@ end
 
 
 ***
-### onHover(...)
+## onHover(...)
 
 Called when a player moves their pointer (cursor) over the script-owner Object.
 
@@ -1257,7 +1255,7 @@ end
 
 
 ***
-### onNumberTyped(...)
+## onNumberTyped(...)
 
 Called when a Player types a number while hovering over the script-owner Object.
 
@@ -1291,7 +1289,7 @@ end
 
 
 ***
-### onPageChange()
+## onPageChange()
 
 Called when the script-owner Custom PDF's page is changed.
 
@@ -1305,7 +1303,7 @@ end
 
 
 ***
-### onPeek(...)
+## onPeek(...)
 
 Called when a Player peeks at the script-owner Object.
 
@@ -1323,7 +1321,7 @@ end
 
 
 ***
-### onPickUp(...)
+## onPickUp(...)
 
 Called when a Player picks up the script-owner Object.
 
@@ -1339,7 +1337,7 @@ end
 
 
 ***
-### onRandomize(...)
+## onRandomize(...)
 
 Called when the script-owner Object is randomized. Like when shuffling a deck or shaking dice.
 
@@ -1355,7 +1353,7 @@ end
 
 
 ***
-### onRotate(...)
+## onRotate(...)
 
 Called when a Player rotates script-owner Object.
 
@@ -1386,7 +1384,7 @@ end
 
 
 ***
-### onSearchEnd(...)
+## onSearchEnd(...)
 
 Called when a player first searches the script-owner Object.
 
@@ -1396,7 +1394,7 @@ Called when a player first searches the script-owner Object.
 
 
 ***
-### onSearchStart(...)
+## onSearchStart(...)
 
 Called when a player finishes searching the script-owner Object.
 
@@ -1406,7 +1404,7 @@ Called when a player finishes searching the script-owner Object.
 
 
 ***
-### onStateChange(...)
+## onStateChange(...)
 
 Called when the script-owner Object spawned as a result of an Object state change.
 
@@ -1425,7 +1423,7 @@ end
 
 
 ***
-### tryObjectEnter(...)
+## tryObjectEnter(...)
 
 Called when another object attempts to enter the script-owner Object (container).
 
@@ -1446,7 +1444,7 @@ end
 
 
 ***
-### tryRandomize(...)
+## tryRandomize(...)
 
 Called when a player attempts to randomize the script-owner Object.
 
@@ -1466,7 +1464,7 @@ end
 
 
 ***
-### tryRotate(...)
+## tryRotate(...)
 
 Called when a player attempts to rotate the script-owner Object.
 
