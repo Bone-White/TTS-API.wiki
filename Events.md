@@ -15,9 +15,9 @@ In order for Tabletop Simulator to discover an event handler, it must be defined
 
 There are three types of event handlers:
 
-* Universal Event Handlers
-* Global Event Handlers
-* Object Event Handlers
+* [Universal Event Handlers](#universal-event-handlers)
+* [Global Event Handlers](#global-event-handlers)
+* [Object Event Handlers](#object-event-handlers)
 
 # Event Handler Execution
 
