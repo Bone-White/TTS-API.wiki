@@ -40,7 +40,7 @@ When an Object spawns, if the spawning Object has a GUID (e.g. from being cloned
 
 >When you first create a custom deck, all cards within the deck share the same GUID. If you need to reference individual GUIDs of cards, then the way to solve this is to lay out all cards from the deck at the same time to allow new GUIDs to be assigned by the game. [This tool](http://steamcommunity.com/sharedfiles/filedetails/?id=1180142950) can be used to simplify the process.
 
-##Deprecated APIs
+# Deprecated APIs
 
 Throughout this documentation you may come across Lua APIs that are labelled as ``deprecated``. It is advised that you no longer use deprecated APIs. Typically, this is because newer/improved APIs have been introduced that better serve the same purpose.
 
