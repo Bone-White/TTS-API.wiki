@@ -38,12 +38,12 @@ Universal Event Handlers may be defined in the Global script and/or Object scrip
 ***
 ### onBlindfold(...)
 
-Called when a player puts on or takes off their blindfold.
+Called when a Player puts on or takes off their blindfold.
 
 **onBlindFold(player, blindfolded)**
 
 * `Player` **player**: The Player that has altered their blindfold
-* `bool` **blindfolded**: `true` if the player is putting on their blindfold. `false` if the player is taking off their blindfold
+* `bool` **blindfolded**: `true` if the Player is putting on their blindfold. `false` if the Player is taking off their blindfold
 
 **Example** 
 ```Lua
@@ -67,7 +67,7 @@ Called when a user sends an in-game chat message.
 
 **onChat(message, sender)**
 
-* `string` **message**: The message the player sent via the Game chat window.
+* `string` **message**: The message the Player sent via the Game chat window.
 * `Player` **sender**: The Player sending the chat message.
 
 
@@ -91,7 +91,7 @@ Called when a custom message is received from an external process via the Extern
 
 **onExternalMessage(data)**
 
-* `table` **data**: The message the player send via Game chat.
+* `table` **data**: The message the Player send via Game chat.
 
 ```Lua
 -- Example usage
@@ -286,7 +286,7 @@ end
 ***
 ### onObjectDrop(...)
 
-Called when an object is dropped by a player.
+Called when an object is dropped by a Player.
 
 **onObjectDrop(player_color, object)**
 
@@ -347,12 +347,12 @@ end
 ***
 ### onObjectFlick(...)
 
-Called whenever a player flicks flicks an object.
+Called whenever a Player flicks flicks an object.
 
 **onObjectFlick(object, player_color, impulse)**
 
 * `Object` **object**: The object that was flicked.
-* `string` **player_color**: Player Color of the player who flicked an object.
+* `string` **player_color**: Player Color of the Player who flicked an object.
 * `Vector` **impulse_vector**: The impulse applied to the object.
 
 ```Lua
@@ -367,15 +367,15 @@ end
 ***
 ### onObjectHover(...)
 
-Called after the object being hovered over by a player's pointer (cursor) changes.
+Called after the object being hovered over by a Player's pointer (cursor) changes.
 
 **Tip**
 > Objects which have no collider, or Objects whose `.interactable == false` are not ignored for this Event.
 
 **onObjectHover(player_color, object)**
 
-* `string` **player_color**: Player Color of the player who moved their pointer over an object.
-* `Object` **object**: Object the player's pointer is hovering over, or `nil` when a player moves their pointer such that it is no longer hovering over an object.
+* `string` **player_color**: Player Color of the Player who moved their pointer over an object.
+* `Object` **object**: Object the Player's pointer is hovering over, or `nil` when a Player moves their pointer such that it is no longer hovering over an object.
 
 **Example** 
 
@@ -452,14 +452,14 @@ end
 ***
 ### onObjectNumberTyped(...)
 
-Called after a player types a number whilst hovering over an object, but before any default behaviour would be caused by this interaction (e.g. drawing cards from a deck)
+Called after a Player types a number whilst hovering over an object, but before any default behaviour would be caused by this interaction (e.g. drawing cards from a deck)
 
 > `return true` to prevent the default behaviour.
 
 **onObjectNumberTyped(object, player_color, number)**
 
-* `Object` **object**: The object the player was hovering over whilst typing a number.
-* `string` **player_color**: Player Color of the player that typed the number.
+* `Object` **object**: The object the Player was hovering over whilst typing a number.
+* `string` **player_color**: Player Color of the Player that typed the number.
 * `number` **number_typed**: The number typed.
 
 **Tip**
@@ -506,12 +506,12 @@ end
 ***
 ### onObjectPeek(...)
 
-Called when a player peeks at an Object.
+Called when a Player peeks at an Object.
 
 **onObjectPeek(object, player)**
 
 * `Object` **object**: The Object that was peeked at.
-* `string` **player_color**: Player Color of the player that peeked.
+* `string` **player_color**: Player Color of the Player that peeked.
 
 ```Lua
 -- Example usage
@@ -562,10 +562,10 @@ end
 ***
 ### onObjectRotate(...)
 
-Called when a player rotates an object.
+Called when a Player rotates an object.
 
 **Warning**
-> Only called in response to explicit player rotation actions. Will not be called when physics/collisions cause an object to rotate.
+> Only called in response to explicit rotation actions performed by Players. Will not be called when physics/collisions cause an object to rotate.
 
 **onObjectRotate(object, spin, flip, player_color, old_spin, old_flip)**
 
@@ -610,7 +610,7 @@ Called when a search is started on a container.
 **onObjectSearchStart(object, player_color)**
 
 * `Object` **object**: The Object which was searched.
-* `string` **player_color**: Player Color of the player who triggered the function.
+* `string` **player_color**: Player Color of the Player who triggered the function.
 
 
 ***
@@ -669,7 +669,7 @@ end
 ***
 ### onPlayerAction(...)
 
-Called when a player attempts to perform an action.
+Called when a Player attempts to perform an Action.
 
 > `return false` to prevent the action's default behavior.
 
@@ -684,22 +684,23 @@ Called when a player attempts to perform an action.
 The action parameter will be provided as an equal to a Player.Action.* property e.g. Player.Action.FlipOver.
 
 Please refer to the examples below, for a demonstration of how you can check which action is being attempted.
-Player.Action Player is attempting to...
-Copy Copy (or commence cloning) the targets.
-Cut Cut (copy and delete) the targets.
-Delete Delete the targets.
-FlipIncrementalLeft Incrementally rotate the targets counter-clockwise around their flip axes, typically the scene's Z-axis.
-FlipIncrementalRight Incrementally rotate the targets clockwise around their flip axes, typically the scene's Z-axis.
-FlipOver Rotate the targets 180 degrees around their flip axes, typically the scene's Z-axis i.e. toggle the targets between face up and face down.
-Group Group the targets.
-Paste Paste (spawn) the targets.
-PickUp Pick up the targets.
-Randomize Randomize the targets.
-RotateIncrementalLeft Rotate the targets incrementally, typically counter-clockwise around the scene's Y-axis. Instead of being rotated exclusively around the Y-axis, dice will be rotated to the previous rotation value.
-RotateIncrementalRight Rotate the targets incrementally, typically clockwise around the scene's Y-axis. Instead of being rotated exclusively around the Y-axis, dice will be rotated to the next rotation value.
-RotateOver Rotate the targets 180 degrees around the scene's Y-axis.
-Select Add the targets to the player's selection.
-Under Move the targets underneath objects below them on table.
+|Action `number`|Player.Action.*|Player is attempting to...|
+|---|---|---|
+|1|Copy|Copy (or commence cloning) the targets.|
+|2|Cut|Cut (copy and delete) the targets.|
+|3|Delete|Delete the targets.|
+|4|FlipIncrementalLeft|Incrementally rotate the targets counter-clockwise around their flip axes, typically the scene's Z-axis.|
+|5|FlipIncrementalRight|Incrementally rotate the targets clockwise around their flip axes, typically the scene's Z-axis.|
+|6|FlipOver|Rotate the targets 180 degrees around their flip axes, typically the scene's Z-axis i.e. toggle the targets between face up and face down.|
+|7|Group|Group the targets.|
+|8|Paste|Paste (spawn) the targets.|
+|9|PickUp|Pick up the targets.|
+|10|Randomize|Randomize the targets.|
+|11|RotateIncrementalLeft|Rotate the targets incrementally, typically counter-clockwise around the scene's Y-axis. Instead of being rotated exclusively around the Y-axis, dice will be rotated to the previous rotation value.|
+|12|RotateIncrementalRight|Rotate the targets incrementally, typically clockwise around the scene's Y-axis. Instead of being rotated exclusively around the Y-axis, dice will be rotated to the next rotation value.|
+|13|RotateOver|Rotate the targets 180 degrees around the scene's Y-axis.|
+|14|Select|Add the targets to the Player's selection.|
+|15|Under|Move the targets underneath objects below them on table.|
 
 ```Lua
 -- Example usage
@@ -738,7 +739,7 @@ end
 ***
 ### onPlayerChangeColor(...)
 
-Called when a player changes color or selects it for the first time. It also returns "Grey" if they disconnect.
+Called when a Player changes color or selects it for the first time. It also returns "Grey" if they disconnect.
 
 **onPlayerChangeColor(player_color)**
 
@@ -754,12 +755,12 @@ end
 ***
 ### onPlayerChangeTeam(...)
 
-Called when a player changes team.
+Called when a Player changes team.
 
 **onPlayerChangeTeam(player_color, team)**
 
-* `string` **player_color**: Player Color of the player who triggered the function.
-* `string` **team**: Team to which the player has changed. Options below:
+* `string` **player_color**: Player Color of the Player who triggered the function.
+* `string` **team**: Team to which the Player has changed. Options below:
   * "" (empty string, if changed to None)
   * Diamonds
   * Hearts
@@ -778,11 +779,11 @@ end
 ***
 ### onPlayerChatTyping(...)
 
-Called when a player starts or stops typing.
+Called when a Player starts or stops typing.
 
 **onPlayerChatTyping(player, typing)**
 
-* `Player` **player**: The player who started or stopped typing.
+* `Player` **player**: The Player who started or stopped typing.
 * `bool` **typing**: True if they just started typing, False if they just stopped.
 
 ```Lua
@@ -816,13 +817,13 @@ Called when a Player disconnects from a game.
 ***
 ### onPlayerPing(...)
 
-Called when a player pings a location.
+Called when a Player pings a location.
 
 **onPlayerPing(player, position)**
 
 * `Player` **player**: Player who performed the ping.
 * `Vector` **position**: The location that was pinged.
-* `Object` **object**: If the player pinged on top of an object, that object.
+* `Object` **object**: If the Player pinged on top of an object, that object.
 
 ```Lua
 -- Example usage
@@ -840,7 +841,7 @@ end
 ***
 ### onPlayerTurn(...)
 
-Called at the start of a player's turn. Turns must be enabled.
+Called at the start of a Player's turn. Turns must be enabled.
 
 **onPlayerTurn(player, previous_player)**
 
@@ -920,7 +921,7 @@ Called when a scripting button (numpad by default) is pressed. The index range t
 **onScriptingButtonDown(index, player_color)**
 
 * `number` **index**: Index number, representing which key was pressed.
-* `string` **player_color**: Player Color of the player who triggered the function.
+* `string` **player_color**: Player Color of the Player who triggered the function.
 
 ```Lua
 function onScriptingButtonDown(index, color)
@@ -937,7 +938,7 @@ Called when a scripting button (numpad by default) is released. The index range 
 **onScriptingButtonUp(index, player_color)**
 
 * `number` **index**: Index number, representing which key was released.
-* `string` **player_color**: Player Color of the player who triggered the function.
+* `string` **player_color**: Player Color of the Player who triggered the function.
 
 ```Lua
 function onScriptingButtonUp(index, color)
@@ -1022,14 +1023,14 @@ end
 ***
 ### tryObjectRandomize(...)
 
-Called when a player attempts to randomize an Object.
+Called when a Player attempts to randomize an Object.
 
 > `return false` to prevent the Object being randomized.
 
 **tryObjectRandomize(object, player_color)**
 
-* `Object` **object**: The Object the player is trying to randomize.
-* `string` **player_color**: Player Color of the player that is attempting the randomization.
+* `Object` **object**: The Object the Player is trying to randomize.
+* `string` **player_color**: Player Color of the Player that is attempting the randomization.
 
 ```Lua
 -- Example usage
@@ -1043,22 +1044,22 @@ end
 ***
 ### tryObjectRotate(...)
 
-Called when a player attempts to rotate an object.
+Called when a Player attempts to rotate an object.
 
 > `return false` to prevent the object being rotated.
 
 **tryObjectRotate(object, spin, flip, player_color, old_spin, old_flip)**
 
-* `Object` **object**: The object the player is trying to rotate.
+* `Object` **object**: The object the Player is trying to rotate.
 * `number` **spin**: The object's target spin (around Y-axis) rotation in degrees within the interval [0, 360].
 * `number` **flip**: The object's target flip rotation in degrees within the interval [0, 360].
-* `string` **player_color**: Player Color of the player that is attempting the rotation.
+* `string` **player_color**: Player Color of the Player that is attempting the rotation.
 * `number` **old_spin**: The object's current spin (around Y-axis) rotation in degrees within the interval [0, 360].
 * `number` **old_flip**: The object's current flip rotation in degrees within the interval [0, 360].
 
 ```Lua
 -- Example usage
--- Only allow the blue player to rotate objects.
+-- Only allow the blue Player to rotate objects.
 function tryObjectRotate(object, spin, flip, player_color, old_spin, old_flip)
   return player_color == "Blue"
 end
@@ -1199,11 +1200,11 @@ end
 ***
 ### onFlick(...)
 
-Called when a player flicks the script-owner Object.
+Called when a Player flicks the script-owner Object.
 
 **onFlick(player_color, impulse)**
 
-* `string` **player_color**: Player Color of the player who flicked the script-owner Object.
+* `string` **player_color**: Player Color of the Player who flicked the script-owner Object.
 * `table` **impulse**: The impulse applied to the script-owner Object.
 
 ```Lua
@@ -1246,7 +1247,7 @@ Called when a player moves their pointer (cursor) over the script-owner Object.
 
 **onHover(player_color)**
 
-* `string` **player_color**: Player Color of the player who moved the pointer over the script-owner Object.
+* `string` **player_color**: Player Color of the Player who moved the pointer over the script-owner Object.
 
 ```Lua
 function onHover(player_color)
@@ -1258,11 +1259,11 @@ end
 ***
 ### onNumberTyped(...)
 
-Called when a player types a number whilst hovering over the script-owner Object.
+Called when a Player types a number while hovering over the script-owner Object.
 
 **onNumberTyped(player_color, number)**
 
-* `string` **player_color**: Player Color of the player that typed the number.
+* `string` **player_color**: Player Color of the Player that typed the number.
 * `number` **number**: The number typed.
 
 > `return true` to prevent the default behaviour.
@@ -1279,7 +1280,7 @@ end
 
 ```Lua
 -- Example usage
--- Prevent players drawing more than 2 cards at a time (from the script-owner Object):
+-- Prevent Players drawing more than 2 cards at a time (from the script-owner Object):
 function onNumberTyped(player_color, number)
   if self.type == "Deck" and number > 2 then
     log("Sorry. You can only draw a maximum of 2 cards.")
@@ -1306,15 +1307,15 @@ end
 ***
 ### onPeek(...)
 
-Called when a player peeks at the script-owner Object.
+Called when a Player peeks at the script-owner Object.
 
 **onPeek(player_color)**
 
-* `string` **player_color**: Player Color of the player that peeked.
+* `string` **player_color**: Player Color of the Player that peeked.
 
 ```Lua
 -- Example usage
--- log the color of the player that peeked at the script-owner Object.
+-- log the color of the Player that peeked at the script-owner Object.
 function onPeek(player_color)
   log(player_color .. " peeked.")
 end
@@ -1324,7 +1325,7 @@ end
 ***
 ### onPickUp(...)
 
-Called when a player picks up the script-owner Object.
+Called when a Player picks up the script-owner Object.
 
 **onPickUp(player_color)**
 
@@ -1344,7 +1345,7 @@ Called when the script-owner Object is randomized. Like when shuffling a deck or
 
 **onRandomize(player_color)**
 
-* `string` **player_color**: Player Color of the player who triggered the function.
+* `string` **player_color**: Player Color of the Player who triggered the function.
 
 ```Lua
 function onRandomize(color)
@@ -1356,10 +1357,10 @@ end
 ***
 ### onRotate(...)
 
-Called when a player rotates script-owner Object.
+Called when a Player rotates script-owner Object.
 
 **Warning**
-> Only called in response to explicit player rotation actions. Will not be called when physics/collisions cause the script-owner Object to rotate.
+> Only called in response to explicit rotation actions performed by Players. Will not be called when physics/collisions cause the script-owner Object to rotate.
 
 **onRotate(spin, flip, player_color, old_spin, old_flip)**
 
