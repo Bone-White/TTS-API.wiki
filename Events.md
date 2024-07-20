@@ -227,7 +227,6 @@ end
 Called every frame that an Object is colliding with a collision registered Object.
 
 **Warning**
-
 > Due to the frequency at which this function may be called, any implementation must be very simple/fast, in order to avoid slowing down your game.
 
 **onObjectCollisionStay(registered_object, collision_info)**
@@ -350,9 +349,11 @@ Called whenever a player flicks flicks an object.
 
 **Example** Log the Player Color, type of the flicked object, and magnitude of the flick:
 
+```Lua
 function onObjectFlick(object, player_color, impulse_vector)
   log(player_color .. " flicked a " .. object.type .. " with impulse " .. impulse_vector:magnitude())
 end
+```
 
 
 ***
@@ -368,7 +369,7 @@ Called when the object being hovered over by a player's pointer (cursor) changes
 * `string` **player_color**: Player Color of the player who moved their pointer over an object.
 * `Object` **object**: Object the player's pointer is hovering over, or `nil` when a player moves their pointer such that it is no longer hovering over an object.
 
-**Example** Each time a player hovers over an object, log the player color and the Object of the object being hovered over. If a player moves their cursor such that they're no longer hovering over an object, log "Nothing" instead of the Object.
+**Example** Each time a player hovers over an object, log the Player Color and the Object of the object being hovered over. If a player moves their cursor such that they're no longer hovering over an object, log "Nothing" instead of the Object.
 
 ```Lua
 function onObjectHover(player_color, object)
@@ -448,10 +449,9 @@ If you wish to prevent the default behavior (e.g. drawing a card) then you may r
 * `number` **number_typed**: The number typed.
 
 **Tip**
-
 > This Event only triggers for objects that have default behaviour when hovering and typing a number (typically containers). You can make this event called by other objects by setting their `.max_typed_number` to a value greater than 0.
 
-**Example** log the player color, the number they entered and the type of object being hovered over:
+**Example** log the Player Color, the number they entered and the type of object being hovered over:
 
 ```Lua
 function onObjectNumberTyped(object, player_color, number_typed)
@@ -863,7 +863,6 @@ This event is called whenever the user manually saves game, when an auto-save is
 In addition to saves and rewind checkpoints, this event handler will also be called on an Object that requires its state be saved mid-game e.g. when the script-owner Object enters a container.
 
 **Tip**
-
 > JSON.encode(...) has limitations with regards to what data it can encode. It cannot encode references to Objects. If you wish to encode a reference to an object, encode the Object's GUID and in onLoad(...) obtain a new Object reference via getObjectFromGUID(...).
 
 **Warning**
@@ -1194,7 +1193,7 @@ Called when a player flicks the script-owner Object.
 * `string` **player_color**: Player Color of the player who flicked the script-owner Object.
 * `table` **impulse**: The impulse applied to the script-owner Object.
 
-**Example** log the player color and magnitude of the flick:
+**Example** log the Player Color and magnitude of the flick:
 
 ```Lua
 function onFlick(player_color, impulse)
@@ -1255,7 +1254,7 @@ If you wish to prevent the default behavior (e.g. drawing a card, if the script-
 * `string` **player_color**: Player Color of the player that typed the number.
 * `number` **number**: The number typed.
 
-**Example** log the player color and the number they typed:
+**Example** log the Player Color and the number they typed:
 
 ```Lua
 function onNumberTyped(player_color, number)
@@ -1343,9 +1342,8 @@ end
 
 Called when a player rotates script-owner Object.
 
-Warning
-
-Only called in response to explicit player rotation actions. Will not be called when physics/collisions cause the script-owner Object to rotate.
+**Warning**
+> Only called in response to explicit player rotation actions. Will not be called when physics/collisions cause the script-owner Object to rotate.
 
 **onRotate(spin, flip, player_color, old_spin, old_flip)**
 
