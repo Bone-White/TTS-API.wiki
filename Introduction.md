@@ -1,5 +1,3 @@
-# Introduction
-
 In this section, you will find details on all Events/Classes/functions specific to Tabletop Simulator's Lua scripting. For more general information on how the scripting language of Lua works and what it does on its own, you can review the [Official Lua Documentation](https://www.lua.org/docs.html).
 
 # Tabletop Simulator Terminology
