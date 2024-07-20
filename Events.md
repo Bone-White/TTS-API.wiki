@@ -966,7 +966,7 @@ function onFixedUpdate()
 end
 ```
 
-## Global Event Handler Details
+# Global Event Handler Details
 
 Global Event Handlers may only be defined in the Global script.
 
@@ -1063,7 +1063,7 @@ function tryObjectRotate(object, spin, flip, player_color, old_spin, old_flip)
 end
 ```
 
-## Object Event Handler Details
+# Object Event Handler Details
 
 ***
 ## onCollisionEnter(...)
